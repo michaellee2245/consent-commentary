@@ -2,7 +2,7 @@
 
 import requests from '../data/requests.json'
 import { intensityAt } from '../engine/intensity.js'
-import { pickRequest, pickTone } from '../engine/selection.js'
+import { pickRequest, pickTone, pickColors } from '../engine/selection.js'
 
 export const session = $state({
   stage: 'intro', // 'intro' | 'experience' | 'receipt'
@@ -31,10 +31,12 @@ export function openWindow(i = intensity()) {
   const request = pickRequest(requests, i.level, seen)
   if (!request) return
   seen.add(request.id)
+  const tone = pickTone(request)
   session.windows.push({
     uid: ++uid,
     request,
-    tone: pickTone(request),
+    tone,
+    ...pickColors(tone), // bg, fg
     // position as % of viewport; the window component keeps it on-screen
     x: Math.random(),
     y: Math.random(),

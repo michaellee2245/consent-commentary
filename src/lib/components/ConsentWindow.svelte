@@ -15,7 +15,8 @@
 <!--
   One consent request — Figma "Group 60" (577 × 499 at 1440).
   Structure is shared by every tone; colors and the request typeface come
-  from [data-tone] variables in src/styles/tones.css.
+  from [data-tone] variables in src/styles/tones.css; the body color and its
+  black/white text color are chosen per window (see engine/selection.js).
 -->
 <div
   class="window"
@@ -25,6 +26,8 @@
   aria-label={win.request.title}
   style:--x={win.x}
   style:--y={win.y}
+  style:--win-bg={win.bg}
+  style:--win-fg={win.fg}
   style:z-index={win.z}
   onpointerdown={() => focusWindow(win.uid)}
   transition:scale={{ duration: 120, start: 0.9 }}
@@ -95,8 +98,8 @@
     font-weight: 500;
     font-size: calc(25 * var(--u));
     line-height: normal;
-    color: var(--win-title-fg);
-    background: var(--win-title-bg);
+    color: #000;
+    background: #dbdbdb; /* always grey, per Figma */
     user-select: none;
   }
   .circle {
@@ -122,9 +125,15 @@
     margin: 0 calc(22 * var(--u)) calc(71 * var(--u));
     font-family: var(--win-font);
     font-size: calc(82 * var(--u) * var(--win-text-scale, 1));
-    line-height: normal;
+    font-weight: var(--win-font-weight, 400);
+    font-style: var(--win-font-style, normal);
+    font-stretch: var(--win-font-stretch, 100%);
+    font-variation-settings: var(--win-font-variation, normal);
+    text-transform: var(--win-text-transform, none);
+    line-height: var(--win-line-height, normal);
     overflow-wrap: break-word;
     hyphens: auto;
+    hyphenate-limit-chars: 10 4 4; /* only split long words, never e.g. "access" */
   }
 
   .actions {

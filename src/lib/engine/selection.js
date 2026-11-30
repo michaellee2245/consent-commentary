@@ -1,7 +1,8 @@
 // Decides WHICH request appears and in WHICH tone.
 // Swap these functions out to experiment with other strategies.
 
-import { TONES } from '../data/tones.js'
+import { TONES, toneById } from '../data/tones.js'
+import { readableText } from '../color.js'
 
 const pick = (arr) => arr[Math.floor(Math.random() * arr.length)]
 
@@ -20,4 +21,10 @@ export function pickRequest(requests, level, seenIds) {
   const unseen = unlocked.filter((r) => !seenIds.has(r.id))
   const current = unseen.filter((r) => r.level === level)
   return pick(current.length ? current : unseen.length ? unseen : unlocked)
+}
+
+/** One of the tone's colors for the window body, plus black/white text for contrast. */
+export function pickColors(toneId) {
+  const bg = pick(toneById[toneId].colors)
+  return { bg, fg: readableText(bg) }
 }

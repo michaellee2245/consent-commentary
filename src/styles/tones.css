@@ -1,81 +1,76 @@
 /*
-  One block per tone of voice. Every consent window reads these variables,
-  so the window STRUCTURE (Figma "Group 60") stays identical while the voice changes.
+  Typography per tone of voice — Figma "Legend" frame.
+  Colors live in src/lib/data/tones.js (each window picks one at random and
+  sets --win-bg / --win-fg inline, with black/white text chosen for contrast).
 
-  COLORS ARE PLACEHOLDERS until the color legend is added. Typefaces are
-  placeholders too, except neutral, which matches Figma (Arial, white, #dbdbdb).
+  Sizes and line-heights are taken relative to the Arial sample in the legend
+  (149.17px), so every tone keeps the same optical size at the window's 82px.
 
-  Variables:
-    --win-font          request text typeface (82px in Figma)
-    --win-text-scale    multiplier on the request text size (default 1)
-    --win-fg            request text, button strokes/labels/icons
-    --win-bg            body panel
-    --win-title-fg      title bar text, circles, arrows
-    --win-title-bg      title bar
-    --win-title-font    title bar typeface (default IBM Plex Mono)
+  Variables read by ConsentWindow.svelte:
+    --win-font            font-family
+    --win-text-scale      size multiplier (default 1)
+    --win-line-height     (default normal)
+    --win-font-weight     (default 400)
+    --win-font-style      (default normal)
+    --win-font-stretch    (default 100%)
+    --win-font-variation  font-variation-settings (default normal)
+    --win-text-transform  (default none)
 */
 
-[data-tone] {
-  --win-font: Arial, Helvetica, sans-serif;
-  --win-fg: #000;
-  --win-bg: #fff;
-  --win-title-fg: #000;
-  --win-title-bg: #dbdbdb;
-}
-
+/* FAMILIAR / ORDINARY — Arial (matches Figma "Group 60") */
 [data-tone='neutral'] {
-  /* Figma reference — uses the defaults above. */
+  --win-font: Arial, Helvetica, sans-serif;
 }
 
+/* AUTHORITATIVE — ABC Gravity Cyrillic Upright, Extra Condensed, all caps */
 [data-tone='authoritative'] {
-  --win-font: 'Arial Black', Impact, sans-serif;
-  --win-title-bg: #c00000;
-  --win-title-fg: #fff;
+  --win-font: 'ABC Gravity', 'Arial Narrow', Impact, sans-serif;
+  --win-font-weight: 900;
+  --win-font-stretch: 73.25%;
+  --win-text-transform: uppercase;
+  --win-text-scale: 1.1359; /* 169.441 / 149.17 */
+  --win-line-height: 1;
 }
 
+/* OBSCURED / AMBIGUOUS — Exposure [+100] */
 [data-tone='obscured'] {
-  --win-font: 'Times New Roman', serif;
-  --win-text-scale: 0.6;
-  --win-fg: #8a8a8a;
-  --win-bg: #f2f2f2;
-  --win-title-bg: #e6e6e6;
-  --win-title-fg: #9a9a9a;
+  --win-font: 'Exposure', 'Times New Roman', serif;
+  --win-text-scale: 0.9728; /* 145.116 / 149.17 */
+  --win-line-height: 1.125; /* 163.256 / 145.116 */
 }
 
+/* PLAYFUL / HUMOROUS — ABC Estragon */
 [data-tone='playful'] {
-  --win-font: 'Comic Sans MS', 'Chalkboard SE', cursive;
-  --win-bg: #fff36b;
-  --win-title-bg: #ff4fb4;
+  --win-font: 'ABC Estragon', 'Comic Sans MS', cursive;
+  --win-text-scale: 0.9896; /* 147.619 / 149.17 */
+  --win-line-height: 1.0667; /* 157.46 / 147.619 */
 }
 
+/* FRIENDLY / WARM / APPROACHABLE — Beth Ellen (Google Fonts) */
 [data-tone='friendly_ai'] {
-  --win-font: ui-rounded, 'SF Pro Rounded', system-ui, sans-serif;
-  --win-fg: #2b1a73;
-  --win-bg: #f3efff;
-  --win-title-bg: #c9bcff;
-  --win-title-fg: #2b1a73;
+  --win-font: 'Beth Ellen', cursive;
+  --win-text-scale: 0.849; /* 126.64 / 149.17 */
+  --win-line-height: 1.1077; /* 140.278 / 126.64 */
 }
 
-[data-tone='protective'] {
-  --win-font: Verdana, Geneva, sans-serif;
-  --win-fg: #123d28;
-  --win-bg: #eef7f1;
-  --win-title-bg: #b9dcc7;
-  --win-title-fg: #123d28;
-}
-
+/* COOPERATIVE / COLLECTIVE — Bitcount Single (Google Fonts) */
 [data-tone='cooperative'] {
-  --win-font: Georgia, serif;
-  --win-fg: #4a2a12;
-  --win-bg: #fbf3e6;
-  --win-title-bg: #ecc9a6;
-  --win-title-fg: #4a2a12;
+  --win-font: 'Bitcount Single', ui-monospace, monospace;
+  --win-font-variation: 'CRSV' 0, 'ELSH' 0, 'ELXP' 0;
+  --win-text-scale: 0.9385; /* 140 / 149.17 */
+  --win-line-height: 1.0714; /* 150 / 140 */
 }
 
+/* ENTICING / SEDUCING — Quadrant Text Italic */
 [data-tone='enticing'] {
-  --win-font: 'Didot', 'Bodoni 72', serif;
-  --win-fg: #fff;
-  --win-bg: #1a0010;
-  --win-title-bg: #ff2d6f;
-  --win-title-fg: #fff;
+  --win-font: 'Quadrant Text', Georgia, serif;
+  --win-font-style: italic;
+  --win-text-scale: 0.9385; /* 140 / 149.17 */
+  --win-line-height: 1.0714; /* 150 / 140 */
+}
+
+/* SECURE / PROTECTIVE — Times New Roman */
+[data-tone='protective'] {
+  --win-font: 'Times New Roman', Times, serif;
+  --win-text-scale: 1.0047; /* 149.864 / 149.17 */
 }

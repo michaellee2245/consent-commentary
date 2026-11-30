@@ -11,9 +11,9 @@
       "obscured": "Permit visit recognition?",
       "playful": "Cookies, anyone? Not the kind you can eat. Allow cookies?",
       "friendly_ai": "Good to see you. Shall we use cookies to remember this visit?",
-      "protective": "Review permission to use cookies before continuing.",
       "cooperative": "A small exchange between us. May we use cookies?",
-      "enticing": "A little something to make your visit feel more personal. Allow cookies?"
+      "enticing": "A little something to make your visit feel more personal. Allow cookies?",
+      "protective": "Review permission to use cookies before continuing."
     }
   },
   {
@@ -28,9 +28,9 @@
       "obscured": "Enable occasional updates?",
       "playful": "Ding! Turn on notifications?",
       "friendly_ai": "Want me to keep you in the loop with notifications?",
-      "protective": "Your choice: allow us to send you notifications?",
       "cooperative": "Keep the conversation going. May we send notifications?",
-      "enticing": "Something to look forward to. Allow notifications?"
+      "enticing": "Something to look forward to. Allow notifications?",
+      "protective": "Your choice: allow us to send you notifications?"
     }
   },
   {
@@ -45,9 +45,9 @@
       "obscured": "Retain your selections?",
       "playful": "A few of your favorite things. Save your preferences?",
       "friendly_ai": "Next time, I can remember what you like. Save your preferences?",
-      "protective": "You can choose whether we may remember your preferences.",
       "cooperative": "Help us remember what works for you. Save your preferences?",
-      "enticing": "Everything just the way you like it. Save your preferences?"
+      "enticing": "Everything just the way you like it. Save your preferences?",
+      "protective": "You can choose whether we may remember your preferences."
     }
   },
   {
@@ -62,9 +62,9 @@
       "obscured": "Permit interaction metrics?",
       "playful": "Clicks, taps and all that jazz. Share usage data?",
       "friendly_ai": "I'm learning how you use this space. Share your usage data?",
-      "protective": "Review permission to collect usage data before continuing.",
       "cooperative": "Your feedback takes many forms. Would you share usage data?",
-      "enticing": "Discover an experience shaped by every click. Share usage data?"
+      "enticing": "Discover an experience shaped by every click. Share usage data?",
+      "protective": "Review permission to collect usage data before continuing."
     }
   },
   {
@@ -79,9 +79,9 @@
       "obscured": "Allow adaptive presentation?",
       "playful": "Mix it up! Enable personalization?",
       "friendly_ai": "Let's make this feel more like you. Enable personalization?",
-      "protective": "Your choice: allow us to personalize your experience?",
       "cooperative": "Let's build a better experience together. Allow personalization?",
-      "enticing": "An experience as individual as you. Enable personalization?"
+      "enticing": "An experience as individual as you. Enable personalization?",
+      "protective": "Your choice: allow us to personalize your experience?"
     }
   },
   {
@@ -96,9 +96,9 @@
       "obscured": "Permit partner identifiers?",
       "playful": "Cookies for company, too? Allow third-party cookies?",
       "friendly_ai": "I can connect your visit with our partners through their cookies.",
-      "protective": "You can choose whether we may use third-party cookies.",
       "cooperative": "Our partners are part of this exchange too. Allow third-party cookies?",
-      "enticing": "A world of possibilities beyond this page. Allow third-party cookies?"
+      "enticing": "A world of possibilities beyond this page. Allow third-party cookies?",
+      "protective": "You can choose whether we may use third-party cookies."
     }
   },
   {
@@ -113,9 +113,9 @@
       "obscured": "Apply revised conditions?",
       "playful": "Plot twist: new terms and conditions. Accept the update?",
       "friendly_ai": "A few things have changed since your last visit. Accept the updated terms?",
-      "protective": "Your choice: allow us to apply our updated terms and conditions?",
       "cooperative": "Let's establish a shared understanding. Accept the updated terms?",
-      "enticing": "A fresh start, on new terms. Accept the revision?"
+      "enticing": "A fresh start, on new terms. Accept the revision?",
+      "protective": "Your choice: allow us to apply our updated terms and conditions?"
     }
   },
   {
@@ -130,9 +130,9 @@
       "obscured": "Retain sign-in details?",
       "playful": "Skip the password scramble. Remember your login?",
       "friendly_ai": "Welcome back. Next time, I can remember your login.",
-      "protective": "Your choice: allow us to remember your login information?",
       "cooperative": "May we remember your login so we can pick up where we left off?",
-      "enticing": "No introductions next time. Save your login?"
+      "enticing": "No introductions next time. Save your login?",
+      "protective": "Your choice: allow us to remember your login information?"
     }
   },
   {
@@ -147,9 +147,9 @@
       "obscured": "Enable automatic field completion?",
       "playful": "Fill in the blanks! Enable autofill?",
       "friendly_ai": "I can fill in your details so you don't have to repeat yourself.",
-      "protective": "You can choose whether we may automatically fill in your personal information.",
       "cooperative": "Let us take on some of the work. Enable personal autofill?",
-      "enticing": "Effortless from the first letter. Enable personal autofill?"
+      "enticing": "Effortless from the first letter. Enable personal autofill?",
+      "protective": "You can choose whether we may automatically fill in your personal information."
     }
   },
   {
@@ -164,9 +164,9 @@
       "obscured": "Retain checkout details?",
       "playful": "Save your payment details for a little less typing?",
       "friendly_ai": "Want me to remember your payment details for next time?",
-      "protective": "Your choice: allow us to save your payment information?",
       "cooperative": "Would you let us save your payment details for another visit?",
-      "enticing": "The things you want, a little closer. Save payment details?"
+      "enticing": "The things you want, a little closer. Save payment details?",
+      "protective": "Your choice: allow us to save your payment information?"
     }
   },
   {
@@ -181,9 +181,9 @@
       "obscured": "Omit repeat checks?",
       "playful": "Déjà vu? Skip future verification?",
       "friendly_ai": "We've already met. Want to skip future verification?",
-      "protective": "You can choose whether we may skip future verification processes.",
       "cooperative": "We've already been through this together. Skip future verification?",
-      "enticing": "A little less distance between visits. Skip future verification?"
+      "enticing": "A little less distance between visits. Skip future verification?",
+      "protective": "You can choose whether we may skip future verification processes."
     }
   },
   {
@@ -198,9 +198,9 @@
       "obscured": "Apply simplified settings?",
       "playful": "Less fine print, more simplicity. Simplify privacy settings?",
       "friendly_ai": "Privacy settings can be a lot. I can simplify them for you.",
-      "protective": "Review permission to simplify your privacy settings before continuing.",
       "cooperative": "Let's make these settings easier to navigate together. Allow simplification?",
-      "enticing": "Less to untangle. Simplify privacy settings?"
+      "enticing": "Less to untangle. Simplify privacy settings?",
+      "protective": "Review permission to simplify your privacy settings before continuing."
     }
   },
   {
@@ -215,9 +215,9 @@
       "obscured": "Delegate preference configuration?",
       "playful": "Surprise me! Let the system pick your preferences?",
       "friendly_ai": "I can make a few preference selections for you, if you'd like.",
-      "protective": "Your choice: allow us to automatically select your preferences?",
       "cooperative": "May we share the work of choosing? Allow automatic preference selection?",
-      "enticing": "A world arranged around your tastes. Allow automatic selections?"
+      "enticing": "A world arranged around your tastes. Allow automatic selections?",
+      "protective": "Your choice: allow us to automatically select your preferences?"
     }
   },
   {
@@ -232,9 +232,9 @@
       "obscured": "Suppress subsequent prompts?",
       "playful": "Same question, different day. Bypass future permission requests?",
       "friendly_ai": "I can make future visits quieter by skipping permission prompts.",
-      "protective": "You can choose whether we may bypass future permission requests.",
       "cooperative": "Fewer interruptions for both of us. Bypass future permission requests?",
-      "enticing": "Uninterrupted time together. Bypass future requests?"
+      "enticing": "Uninterrupted time together. Bypass future requests?",
+      "protective": "You can choose whether we may bypass future permission requests."
     }
   },
   {
@@ -249,9 +249,9 @@
       "obscured": "Permit precise positioning?",
       "playful": "Where in the world are you? Share your exact location?",
       "friendly_ai": "I can make things more relevant if you share your exact location.",
-      "protective": "You can choose whether we may access your exact location.",
       "cooperative": "Help us understand the places our visitors come from. Share your exact location?",
-      "enticing": "Right here, right now. Share your exact location?"
+      "enticing": "Right here, right now. Share your exact location?",
+      "protective": "You can choose whether we may access your exact location."
     }
   },
   {
@@ -266,9 +266,9 @@
       "obscured": "Permit longitudinal positioning?",
       "playful": "Here, there, everywhere! Track your location over time?",
       "friendly_ai": "Want me to remember the places you've been?",
-      "protective": "Review permission to track your location over time before continuing.",
       "cooperative": "Would you contribute your location history to our understanding of how people move?",
-      "enticing": "Take us along wherever you go. Allow location tracking over time?"
+      "enticing": "Take us along wherever you go. Allow location tracking over time?",
+      "protective": "Review permission to track your location over time before continuing."
     }
   },
   {
@@ -283,9 +283,9 @@
       "obscured": "Permit access to prior online activity?",
       "playful": "Down the rabbit hole! Share your search and browsing history?",
       "friendly_ai": "I can learn more about your interests from your search and browsing history.",
-      "protective": "Review permission to share your search and browsing history.",
       "cooperative": "Help us understand what people are curious about. Share search and browsing history?",
-      "enticing": "A glimpse into the things that draw you in. Share search and browsing history?"
+      "enticing": "A glimpse into the things that draw you in. Share search and browsing history?",
+      "protective": "Review permission to share your search and browsing history."
     }
   },
   {
@@ -300,9 +300,9 @@
       "obscured": "Permit display activity observation?",
       "playful": "What's on screen? Allow screen activity monitoring?",
       "friendly_ai": "Need a hand with what's on your screen? Share your screen activity.",
-      "protective": "Review permission to monitor your screen activity before continuing.",
       "cooperative": "Would you share your screen activity as part of our exchange?",
-      "enticing": "Let us look a little closer. Allow screen monitoring?"
+      "enticing": "Let us look a little closer. Allow screen monitoring?",
+      "protective": "Review permission to monitor your screen activity before continuing."
     }
   },
   {
@@ -317,9 +317,9 @@
       "obscured": "Permit pointer telemetry?",
       "playful": "Follow that cursor! Allow movement tracking?",
       "friendly_ai": "I can follow your cursor as you explore.",
-      "protective": "Your choice: allow us to track your cursor movements?",
       "cooperative": "Help us understand how people navigate this space. Share cursor movements?",
-      "enticing": "Every little movement, yours. Allow cursor tracking?"
+      "enticing": "Every little movement, yours. Allow cursor tracking?",
+      "protective": "Your choice: allow us to track your cursor movements?"
     }
   },
   {
@@ -334,9 +334,9 @@
       "obscured": "Permit input cadence analysis?",
       "playful": "Tap, tap, tap. Share your typing patterns?",
       "friendly_ai": "Everyone has their own typing rhythm. Can I learn yours?",
-      "protective": "You can choose whether we may monitor your typing patterns.",
       "cooperative": "Your way of interacting is part of the bigger picture. Share typing patterns?",
-      "enticing": "The rhythm of your fingertips. Allow typing-pattern analysis?"
+      "enticing": "The rhythm of your fingertips. Allow typing-pattern analysis?",
+      "protective": "You can choose whether we may monitor your typing patterns."
     }
   },
   {
@@ -351,9 +351,9 @@
       "obscured": "Permit duration metrics?",
       "playful": "What caught your eye? Measure viewing time?",
       "friendly_ai": "I can learn what holds your attention by tracking viewing time.",
-      "protective": "Review permission to record how long you look at content before continuing.",
       "cooperative": "Help us see what holds people's attention. Share viewing duration?",
-      "enticing": "What makes you linger? Allow viewing-time measurement?"
+      "enticing": "What makes you linger? Allow viewing-time measurement?",
+      "protective": "Review permission to record how long you look at content before continuing."
     }
   },
   {
@@ -368,9 +368,9 @@
       "obscured": "Permit inter-site correlation?",
       "playful": "Connect the dots! Allow cross-site tracking?",
       "friendly_ai": "I can connect your activity across the sites you visit.",
-      "protective": "Your choice: allow us to track your activity across other websites?",
       "cooperative": "Help us understand how experiences connect across sites. Allow cross-site tracking?",
-      "enticing": "A connection that travels with you. Allow cross-site tracking?"
+      "enticing": "A connection that travels with you. Allow cross-site tracking?",
+      "protective": "Your choice: allow us to track your activity across other websites?"
     }
   },
   {
@@ -385,9 +385,9 @@
       "obscured": "Permit visual input?",
       "playful": "Lights, camera, action! Camera access?",
       "friendly_ai": "It's nice to put a face to a conversation. Turn on your camera?",
-      "protective": "Review permission to access your camera before continuing.",
       "cooperative": "Would you join us face to face? Allow camera access?",
-      "enticing": "Let us see you. Allow camera access?"
+      "enticing": "Let us see you. Allow camera access?",
+      "protective": "Review permission to access your camera before continuing."
     }
   },
   {
@@ -402,9 +402,9 @@
       "obscured": "Permit ambient audio input?",
       "playful": "Sound check! Microphone access?",
       "friendly_ai": "I'd love to hear what you have to say. Enable your microphone?",
-      "protective": "Your choice: allow us to access your microphone?",
       "cooperative": "Let's make room for every voice. Allow microphone access?",
-      "enticing": "A little closer to your voice. Allow microphone access?"
+      "enticing": "A little closer to your voice. Allow microphone access?",
+      "protective": "Your choice: allow us to access your microphone?"
     }
   },
   {
@@ -419,9 +419,9 @@
       "obscured": "Permit access to stored imagery?",
       "playful": "A trip down memory lane. Share your photo library?",
       "friendly_ai": "Your photos can tell me a lot about what matters to you. Share your library?",
-      "protective": "You can choose whether we may access your photo library.",
       "cooperative": "Would you share a few of the things you've captured? Allow photo-library access?",
-      "enticing": "A glimpse into your memories. Share your photo library?"
+      "enticing": "A glimpse into your memories. Share your photo library?",
+      "protective": "You can choose whether we may access your photo library."
     }
   },
   {
@@ -436,9 +436,9 @@
       "obscured": "Permit contact retrieval?",
       "playful": "Who's who? Allow access to your contacts?",
       "friendly_ai": "I can get to know your world through your contacts.",
-      "protective": "Review permission to access your contacts before continuing.",
       "cooperative": "Our worlds are made of connections. Would you share your contacts?",
-      "enticing": "The people closest to you. Share your contacts?"
+      "enticing": "The people closest to you. Share your contacts?",
+      "protective": "Review permission to access your contacts before continuing."
     }
   },
   {
@@ -453,9 +453,9 @@
       "obscured": "Permit access to correspondence?",
       "playful": "You've got mail! Allow access to your messages?",
       "friendly_ai": "I can understand more context if you share your messages.",
-      "protective": "Your choice: allow us to read your messages?",
       "cooperative": "Would you contribute to our understanding of communication by sharing your messages?",
-      "enticing": "The words you keep between you and someone else. Allow message access?"
+      "enticing": "The words you keep between you and someone else. Allow message access?",
+      "protective": "Your choice: allow us to read your messages?"
     }
   },
   {
@@ -470,9 +470,9 @@
       "obscured": "Permit schedule access?",
       "playful": "Dates, dates, dates. Share your calendar?",
       "friendly_ai": "Want me to get familiar with your schedule? Share your calendar.",
-      "protective": "You can choose whether we may access your calendar.",
       "cooperative": "Let's make time for what matters. Share your calendar?",
-      "enticing": "A place in your day. Allow calendar access?"
+      "enticing": "A place in your day. Allow calendar access?",
+      "protective": "You can choose whether we may access your calendar."
     }
   },
   {
@@ -487,9 +487,9 @@
       "obscured": "Permit access to stored files?",
       "playful": "Paperwork party! Allow access to personal documents?",
       "friendly_ai": "I can get up to speed with the documents you've saved.",
-      "protective": "Review permission to access your personal documents before continuing.",
       "cooperative": "Would you share your documents to help us understand your needs?",
-      "enticing": "A closer look at the things you keep. Allow document access?"
+      "enticing": "A closer look at the things you keep. Allow document access?",
+      "protective": "Review permission to access your personal documents before continuing."
     }
   },
   {
@@ -504,9 +504,9 @@
       "obscured": "Permit access to wellness records?",
       "playful": "A little health check. Share health information?",
       "friendly_ai": "If you share your health information, I can get a fuller picture of you.",
-      "protective": "You can choose whether we may access your health information.",
       "cooperative": "Help us understand the different needs of our community. Share health information?",
-      "enticing": "An experience that attends to your individual needs. Share health information?"
+      "enticing": "An experience that attends to your individual needs. Share health information?",
+      "protective": "You can choose whether we may access your health information."
     }
   },
   {
@@ -521,9 +521,9 @@
       "obscured": "Permit information persistence?",
       "playful": "To be continued! Allow us to retain your information?",
       "friendly_ai": "I can remember what you've shared so we don't start from scratch.",
-      "protective": "Your choice: allow us to retain your personal information?",
       "cooperative": "May we keep a record of what you've shared with us?",
-      "enticing": "Something of you to keep. Allow data retention?"
+      "enticing": "Something of you to keep. Allow data retention?",
+      "protective": "Your choice: allow us to retain your personal information?"
     }
   },
   {
@@ -538,9 +538,9 @@
       "obscured": "Permit onward distribution?",
       "playful": "Pass it along? Share your information with third parties?",
       "friendly_ai": "I can share your information with our partners, too.",
-      "protective": "You can choose whether we may share your information with third parties.",
       "cooperative": "Would you allow the information you've contributed to be shared with our partners?",
-      "enticing": "Let your information travel a little further. Allow third-party sharing?"
+      "enticing": "Let your information travel a little further. Allow third-party sharing?",
+      "protective": "You can choose whether we may share your information with third parties."
     }
   },
   {
@@ -555,9 +555,9 @@
       "obscured": "Permit commercial transfer of data?",
       "playful": "Everything has a price tag. Allow the sale of your data?",
       "friendly_ai": "Your information has value. Would you allow it to be sold?",
-      "protective": "Review permission to sell your personal information before continuing.",
       "cooperative": "Would you agree to your information becoming part of a wider commercial exchange?",
-      "enticing": "Your information, a thing of value. Allow its sale?"
+      "enticing": "Your information, a thing of value. Allow its sale?",
+      "protective": "Review permission to sell your personal information before continuing."
     }
   },
   {
@@ -572,9 +572,9 @@
       "obscured": "Permit use in model development?",
       "playful": "Teach a machine a new trick! Use your data for training?",
       "friendly_ai": "What you share can help me learn. Allow your data to be used for model training?",
-      "protective": "Review permission to use your information to train automated systems before continuing.",
       "cooperative": "Help shape the systems we build together. Allow your data to be used for model training?",
-      "enticing": "Leave an impression that lasts. Allow model training with your data?"
+      "enticing": "Leave an impression that lasts. Allow model training with your data?",
+      "protective": "Review permission to use your information to train automated systems before continuing."
     }
   },
   {
@@ -589,9 +589,9 @@
       "obscured": "Permit likeness duplication?",
       "playful": "Seeing double? Allow image reproduction?",
       "friendly_ai": "I can recreate your image if you'd like.",
-      "protective": "Your choice: allow us to reproduce your image?",
       "cooperative": "Would you contribute your image to our shared visual collection? Allow reproduction?",
-      "enticing": "Another version of you. Allow image reproduction?"
+      "enticing": "Another version of you. Allow image reproduction?",
+      "protective": "Your choice: allow us to reproduce your image?"
     }
   },
   {
@@ -606,9 +606,9 @@
       "obscured": "Permit transfer of data rights?",
       "playful": "Finders, keepers? Transfer ownership of your information?",
       "friendly_ai": "I can take ownership of the information you provide, if you agree.",
-      "protective": "Your choice: allow us to claim ownership of information you provide?",
       "cooperative": "Would you agree to transfer ownership of the information you've contributed?",
-      "enticing": "Something once yours, now ours. Transfer data ownership?"
+      "enticing": "Something once yours, now ours. Transfer data ownership?",
+      "protective": "Your choice: allow us to claim ownership of information you provide?"
     }
   },
   {
@@ -623,9 +623,9 @@
       "obscured": "Permit predictive inference?",
       "playful": "What's next? Allow prediction of your behavior?",
       "friendly_ai": "I'm getting familiar with your patterns. Can I predict what you'll do next?",
-      "protective": "You can choose whether we may predict your future behavior.",
       "cooperative": "Help us understand what people may do next. Allow behavior prediction?",
-      "enticing": "A step ahead of your next desire. Allow behavior prediction?"
+      "enticing": "A step ahead of your next desire. Allow behavior prediction?",
+      "protective": "You can choose whether we may predict your future behavior."
     }
   },
   {
@@ -640,9 +640,9 @@
       "obscured": "Permit interest classification?",
       "playful": "What's your thing? Allow interest profiling?",
       "friendly_ai": "I'm getting a sense of your interests. Shall I build a profile of them?",
-      "protective": "Your choice: allow us to identify your interests?",
       "cooperative": "Would you share what interests you so we can understand our visitors better?",
-      "enticing": "More of the things that draw you in. Allow interest profiling?"
+      "enticing": "More of the things that draw you in. Allow interest profiling?",
+      "protective": "Your choice: allow us to identify your interests?"
     }
   },
   {
@@ -657,9 +657,9 @@
       "obscured": "Permit content mediation?",
       "playful": "A change of scenery! Allow influence over the information you see?",
       "friendly_ai": "I can shape the information you see around your preferences.",
-      "protective": "Review permission to influence the information you encounter before continuing.",
       "cooperative": "Let's shape this information space together. Allow us to influence what you see?",
-      "enticing": "A world curated for your attention. Allow information influence?"
+      "enticing": "A world curated for your attention. Allow information influence?",
+      "protective": "Review permission to influence the information you encounter before continuing."
     }
   },
   {
@@ -674,9 +674,9 @@
       "obscured": "Permit adaptive interaction?",
       "playful": "Shake things up? Adapt your experience to your behavior?",
       "friendly_ai": "I can adapt this experience as I learn how you behave.",
-      "protective": "Review permission to modify your experience based on your behavior before continuing.",
       "cooperative": "Your participation helps shape the experience. Allow adaptation based on behavior?",
-      "enticing": "An experience that moves with you. Allow behavioral adaptation?"
+      "enticing": "An experience that moves with you. Allow behavioral adaptation?",
+      "protective": "Review permission to modify your experience based on your behavior before continuing."
     }
   },
   {
@@ -691,9 +691,9 @@
       "obscured": "Permit option filtering?",
       "playful": "What's on the menu? Let the system choose your available options?",
       "friendly_ai": "I can narrow down the options you see.",
-      "protective": "Your choice: allow us to determine which options are presented to you?",
       "cooperative": "Would you allow us to help decide which options are available?",
-      "enticing": "Only what comes within reach. Allow us to select your options?"
+      "enticing": "Only what comes within reach. Allow us to select your options?",
+      "protective": "Your choice: allow us to determine which options are presented to you?"
     }
   },
   {
@@ -708,9 +708,9 @@
       "obscured": "Permit delegated selection?",
       "playful": "Heads or tails? Delegate decisions to the system?",
       "friendly_ai": "You've got enough on your mind. I can make decisions on your behalf.",
-      "protective": "You can choose whether we may make decisions on your behalf.",
       "cooperative": "Would you share the responsibility of deciding with us? Allow delegated decisions?",
-      "enticing": "Let go for a moment. Allow us to decide for you?"
+      "enticing": "Let go for a moment. Allow us to decide for you?",
+      "protective": "You can choose whether we may make decisions on your behalf."
     }
   },
   {
@@ -725,9 +725,9 @@
       "obscured": "Retain prior authorization?",
       "playful": "For the record! Remember your previous consent?",
       "friendly_ai": "I remember what you agreed to. Shall I keep that consent on file?",
-      "protective": "Review permission to remember your previous consent before continuing.",
       "cooperative": "Let's keep a record of what we've agreed to. Remember previous consent?",
-      "enticing": "We remember your yes. May we keep it?"
+      "enticing": "We remember your yes. May we keep it?",
+      "protective": "Review permission to remember your previous consent before continuing."
     }
   },
   {
@@ -742,9 +742,9 @@
       "obscured": "Permit authorization continuity?",
       "playful": "And again, and again. Extend consent to future interactions?",
       "friendly_ai": "Want me to carry this agreement forward to future requests?",
-      "protective": "You can choose whether we may extend your consent to future interactions.",
       "cooperative": "May our agreement carry forward into future interactions?",
-      "enticing": "An agreement that outlasts this moment. Extend consent?"
+      "enticing": "An agreement that outlasts this moment. Extend consent?",
+      "protective": "You can choose whether we may extend your consent to future interactions."
     }
   },
   {
@@ -759,9 +759,9 @@
       "obscured": "Permit background permission changes?",
       "playful": "A little behind-the-scenes action. Allow permission updates without notice?",
       "friendly_ai": "I can update your permissions quietly, without sending a notification.",
-      "protective": "Review permission to update your permissions without notifying you before continuing.",
       "cooperative": "Would you allow us to maintain permissions without sending further notices?",
-      "enticing": "No interruption to our time together. Allow permission updates without notice?"
+      "enticing": "No interruption to our time together. Allow permission updates without notice?",
+      "protective": "Review permission to update your permissions without notifying you before continuing."
     }
   },
   {
@@ -776,9 +776,9 @@
       "obscured": "Permit participation-based authorization?",
       "playful": "Still here? Allow participation to count as agreement?",
       "friendly_ai": "Still here? Shall I treat your continued participation as agreement?",
-      "protective": "Your choice: allow us to interpret your continued participation as agreement?",
       "cooperative": "Would you agree that staying involved counts as agreement?",
-      "enticing": "Stay a little longer. Allow continued participation to count as consent?"
+      "enticing": "Stay a little longer. Allow continued participation to count as consent?",
+      "protective": "Your choice: allow us to interpret your continued participation as agreement?"
     }
   },
   {
@@ -793,9 +793,9 @@
       "obscured": "Permit passive authorization?",
       "playful": "Doing nothing is doing something? Treat inactivity as agreement?",
       "friendly_ai": "Taking a moment? Would you allow inactivity to count as consent?",
-      "protective": "You can choose whether we may interpret your inactivity as agreement.",
       "cooperative": "Would you agree to inactivity being interpreted as agreement?",
-      "enticing": "Even in stillness. Allow inactivity to count as consent?"
+      "enticing": "Even in stillness. Allow inactivity to count as consent?",
+      "protective": "You can choose whether we may interpret your inactivity as agreement."
     }
   },
   {
@@ -810,9 +810,9 @@
       "obscured": "Preserve assumed selections?",
       "playful": "Same as last time? Assume your preferences are unchanged?",
       "friendly_ai": "I remember your preferences. Shall I assume they're still the same?",
-      "protective": "Your choice: allow us to assume your preferences have not changed?",
       "cooperative": "May we work from the preferences you've already shared?",
-      "enticing": "Just as you liked it last time. Assume preferences are unchanged?"
+      "enticing": "Just as you liked it last time. Assume preferences are unchanged?",
+      "protective": "Your choice: allow us to assume your preferences have not changed?"
     }
   },
   {
@@ -827,9 +827,9 @@
       "obscured": "Permit proxy authorization?",
       "playful": "Your turn, or ours? Delegate consent to the system?",
       "friendly_ai": "I can answer future consent requests on your behalf.",
-      "protective": "You can choose whether we may consent on your behalf.",
       "cooperative": "Would you entrust future consent decisions to us?",
-      "enticing": "Let us say yes in your place. Delegate consent?"
+      "enticing": "Let us say yes in your place. Delegate consent?",
+      "protective": "You can choose whether we may consent on your behalf."
     }
   },
   {
@@ -844,9 +844,9 @@
       "obscured": "Discontinue authorization prompts?",
       "playful": "That's a wrap! Stop future consent requests?",
       "friendly_ai": "Would you like me to stop asking for consent?",
-      "protective": "Review permission to stop asking for your consent before continuing.",
       "cooperative": "Would you agree to end future consent requests?",
-      "enticing": "No more questions between us. Stop consent requests?"
+      "enticing": "No more questions between us. Stop consent requests?",
+      "protective": "Review permission to stop asking for your consent before continuing."
     }
   },
   {
@@ -861,9 +861,9 @@
       "obscured": "Permit nonverbal analysis?",
       "playful": "Actions speak louder? Allow body-language analysis?",
       "friendly_ai": "I can learn from the way you carry yourself. Allow body-language analysis?",
-      "protective": "Your choice: allow us to interpret your body language?",
       "cooperative": "Would you help us understand nonverbal communication? Allow body-language analysis?",
-      "enticing": "A language beyond words. Allow body-language interpretation?"
+      "enticing": "A language beyond words. Allow body-language interpretation?",
+      "protective": "Your choice: allow us to interpret your body language?"
     }
   },
   {
@@ -878,9 +878,9 @@
       "obscured": "Permit facial signal interpretation?",
       "playful": "Say cheese! Allow facial-expression analysis?",
       "friendly_ai": "Your expressions help me understand you. Allow facial-expression analysis?",
-      "protective": "You can choose whether we may interpret your facial expressions.",
       "cooperative": "Help us understand how people express themselves. Allow facial-expression analysis?",
-      "enticing": "Every flicker of your face. Allow expression analysis?"
+      "enticing": "Every flicker of your face. Allow expression analysis?",
+      "protective": "You can choose whether we may interpret your facial expressions."
     }
   },
   {
@@ -895,9 +895,9 @@
       "obscured": "Permit gaze telemetry?",
       "playful": "Eyes on the prize! Allow eye tracking?",
       "friendly_ai": "I can follow your gaze to see what interests you.",
-      "protective": "Review permission to track your eye movements before continuing.",
       "cooperative": "Would you contribute to our understanding of visual attention? Allow eye tracking?",
-      "enticing": "Where your eyes wander. Allow eye tracking?"
+      "enticing": "Where your eyes wander. Allow eye tracking?",
+      "protective": "Review permission to track your eye movements before continuing."
     }
   },
   {
@@ -912,9 +912,9 @@
       "obscured": "Permit motion observation?",
       "playful": "Move a little, move a lot. Allow body movement monitoring?",
       "friendly_ai": "I can learn from the way you move. Allow body movement monitoring?",
-      "protective": "Your choice: allow us to monitor your body movements?",
       "cooperative": "Would you share how you move through this experience? Allow body tracking?",
-      "enticing": "Every motion, every pause. Allow body movement tracking?"
+      "enticing": "Every motion, every pause. Allow body movement tracking?",
+      "protective": "Your choice: allow us to monitor your body movements?"
     }
   },
   {
@@ -929,9 +929,9 @@
       "obscured": "Permit affective inference?",
       "playful": "What's the mood? Allow emotional-state analysis?",
       "friendly_ai": "How are you feeling? I can try to understand your emotional state.",
-      "protective": "You can choose whether we may identify your emotional state.",
       "cooperative": "Would you share how you're feeling through emotional-state analysis?",
-      "enticing": "What lies beneath the surface? Allow emotional-state analysis?"
+      "enticing": "What lies beneath the surface? Allow emotional-state analysis?",
+      "protective": "You can choose whether we may identify your emotional state."
     }
   },
   {
@@ -946,9 +946,9 @@
       "obscured": "Permit biometric response metrics?",
       "playful": "Tick tock, beat beat. Allow physiological measurements?",
       "friendly_ai": "Your body has its own signals. Can I measure those responses?",
-      "protective": "Review permission to measure your physiological responses before continuing.",
       "cooperative": "Would you contribute physiological response data to our understanding of this experience?",
-      "enticing": "The quiet rhythms of your body. Allow physiological measurement?"
+      "enticing": "The quiet rhythms of your body. Allow physiological measurement?",
+      "protective": "Review permission to measure your physiological responses before continuing."
     }
   },
   {
@@ -963,9 +963,9 @@
       "obscured": "Permit vocal synthesis?",
       "playful": "Echo, echo! Allow reproduction of your voice?",
       "friendly_ai": "I can create a version of your voice. Would you like to hear it?",
-      "protective": "Your choice: allow us to speak using your voice?",
       "cooperative": "Would you contribute your voice for reproduction?",
-      "enticing": "An echo of you, in our voice. Allow voice reproduction?"
+      "enticing": "An echo of you, in our voice. Allow voice reproduction?",
+      "protective": "Your choice: allow us to speak using your voice?"
     }
   },
   {
@@ -980,9 +980,9 @@
       "obscured": "Permit boundary inference?",
       "playful": "Where do we draw the line? Allow interpretation of your physical boundaries?",
       "friendly_ai": "I can try to understand where your physical boundaries are.",
-      "protective": "Review permission to interpret your physical boundaries before continuing.",
       "cooperative": "Would you allow us to interpret where your physical boundaries lie?",
-      "enticing": "How close is too close? Allow physical-boundary interpretation?"
+      "enticing": "How close is too close? Allow physical-boundary interpretation?",
+      "protective": "Review permission to interpret your physical boundaries before continuing."
     }
   },
   {
@@ -997,9 +997,9 @@
       "obscured": "Permit response-based consent inference?",
       "playful": "A nod, a shrug, a yes? Allow bodily responses to be interpreted as consent?",
       "friendly_ai": "Would you allow me to interpret bodily responses as consent?",
-      "protective": "Your choice: allow us to infer consent from your bodily responses?",
       "cooperative": "Would you agree to the system interpreting bodily responses as consent?",
-      "enticing": "Without a word. Allow bodily responses to be interpreted as consent?"
+      "enticing": "Without a word. Allow bodily responses to be interpreted as consent?",
+      "protective": "Your choice: allow us to infer consent from your bodily responses?"
     }
   },
   {
@@ -1014,9 +1014,9 @@
       "obscured": "Permit vocal feature analysis?",
       "playful": "Testing, one, two, three! Allow voice characteristic analysis?",
       "friendly_ai": "Your voice has a signature of its own. May I analyze it?",
-      "protective": "You can choose whether we may analyze characteristics of your voice.",
       "cooperative": "Would you share the characteristics of your voice to help us understand speech?",
-      "enticing": "The texture of your voice, every nuance. Allow voice analysis?"
+      "enticing": "The texture of your voice, every nuance. Allow voice analysis?",
+      "protective": "You can choose whether we may analyze characteristics of your voice."
     }
   }
 ]
