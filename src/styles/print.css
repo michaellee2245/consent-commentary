@@ -1,0 +1,29 @@
+/* Print / "Save as PDF" — only the receipt is printed. */
+
+@media print {
+  @page {
+    size: 80mm auto; /* receipt-roll width; browsers fall back to page size if unsupported */
+    margin: 6mm;
+  }
+
+  html,
+  body,
+  .app {
+    height: auto !important;
+    overflow: visible !important;
+    background: #fff !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .receipt-page {
+    padding: 0 !important;
+  }
+
+  .receipt {
+    width: 100% !important;
+    box-shadow: none !important;
+  }
+}

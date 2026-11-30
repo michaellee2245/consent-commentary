@@ -1,0 +1,97 @@
+# Consent (working title)
+
+An experiential website about consent fatigue: a continuously scrolling poetic text,
+increasingly interrupted by consent pop-ups, ending in an itemized receipt.
+See [docs/project-brief.md](docs/project-brief.md).
+
+**Stack:** Svelte 5 + Vite, plain JavaScript and CSS. Static site: no server, no database.
+Everything happens in the participant's browser and nothing is collected.
+
+## Run it
+
+```sh
+npm install
+npm run dev       # http://localhost:5173
+npm run build     # outputs static files to dist/
+npm run preview   # serve the built dist/ locally
+```
+
+## Project map
+
+```
+content/                  ← the files you edit most
+  requests.csv            consent requests × 8 tones (exported from the spreadsheet)
+  scroll-text.md          the underlying text; paragraphs separated by blank lines
+scripts/
+  build-content.js        CSV → src/lib/data/requests.json (runs before dev/build)
+src/
+  App.svelte              switches between intro → experience → receipt
+  lib/
+    state/session.svelte.js   all session state + actions (open, respond, finish)
+    engine/
+      intensity.js        scroll progress → frequency, max windows, blur, scale, level  ← tune pacing here
+      scheduler.js        jittered timer that spawns windows
+      selection.js        which request + which tone (currently: random tone)
+      autoscroll.js       auto-scrolling that the participant can nudge
+    components/
+      Intro.svelte        entry screen
+      Experience.svelte   text + pop-up layer, starts the scheduler
+      ScrollText.svelte   renders content/scroll-text.md
+      PopupLayer.svelte   holds the open windows
+      ConsentWindow.svelte  the shared window structure (title, text, 3 buttons)
+      Receipt.svelte      the itemized receipt + print button
+    data/tones.js         the 8 tone ids/labels
+  styles/
+    tones.css             typeface + palette per tone ([data-tone="…"])
+    print.css             print / save-as-PDF styling for the receipt
+```
+
+## Editing the requests
+
+`content/requests.csv` has one row per request:
+
+| column | meaning |
+| --- | --- |
+| `id` | unique short id, e.g. `location` |
+| `level` | 1–5, from familiar to speculative. Higher levels unlock as the reader progresses |
+| `title` | window title-bar text |
+| `receipt_label` | how it's itemized on the receipt |
+| `neutral`, `authoritative`, `obscured`, `playful`, `friendly_ai`, `protective`, `cooperative`, `enticing` | the request copy in each tone |
+
+Export the spreadsheet as CSV to that path. `npm run content` (also run automatically
+by dev/build) converts it and warns about any missing copy.
+
+## Deploying to Vercel
+
+1. Push this folder to a GitHub repo.
+2. In Vercel, choose **Add New → Project**, import the repo, and keep the detected **Vite** preset
+   (build: `npm run build`, output: `dist`).
+3. Every push to `main` redeploys.
+
+## Embedding in Webflow
+
+Add an **Embed** element in Webflow:
+
+```html
+<iframe
+  src="https://YOUR-PROJECT.vercel.app"
+  title="Consent"
+  style="width:100%;height:100vh;border:0;display:block"
+  allow="fullscreen"
+></iframe>
+```
+
+The experience scrolls inside its own container rather than the page, so it behaves the
+same inside an iframe. Printing from inside the iframe prints only the iframe's content.
+If you later want to stop other sites embedding it, add a `vercel.json` with a
+`Content-Security-Policy: frame-ancestors` header listing your Webflow domain(s).
+
+## Open design decisions
+
+- **ACCEPT ALL**: currently accepts *every open window* at once. Alternatives: accept this
+  request plus hidden "bundled" permissions; or behave like ACCEPT.
+- **End condition**: currently ends when the text reaches the bottom. Could instead
+  require all windows to be cleared, or keep going.
+- **Window behavior**: dragging, close buttons, windows that respawn when declined, etc.
+- **Fonts**: tones.css uses system-font placeholders. Put licensed webfonts in
+  `public/fonts/` and declare them with `@font-face`.

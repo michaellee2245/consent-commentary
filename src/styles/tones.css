@@ -1,0 +1,97 @@
+/*
+  One block per tone of voice. Every consent window reads these variables,
+  so the window STRUCTURE stays identical while the voice changes.
+  All values are placeholders — swap in real typefaces and palettes.
+
+  Variables:
+    --win-font, --win-title-font, --win-text-size
+    --win-fg, --win-bg, --win-border, --win-shadow
+    --win-title-fg, --win-title-bg
+    --win-btn-fg, --win-btn-bg, --win-btn-border
+    --win-primary-fg, --win-primary-bg   (ACCEPT ALL)
+*/
+
+[data-tone] {
+  --win-font: var(--font-ui);
+  --win-fg: #111;
+  --win-bg: #fff;
+  --win-border: 1px solid #111;
+  --win-shadow: 4px 4px 0 #111;
+  --win-title-fg: #fff;
+  --win-title-bg: #111;
+  --win-btn-fg: #111;
+  --win-btn-bg: #eee;
+  --win-btn-border: 1px solid #111;
+  --win-primary-fg: #fff;
+  --win-primary-bg: #111;
+}
+
+[data-tone='neutral'] {
+  --win-font: var(--font-ui);
+  --win-bg: #ffffff;
+  --win-title-bg: #c0c0c0;
+  --win-title-fg: #000;
+  --win-primary-bg: #000080;
+}
+
+[data-tone='authoritative'] {
+  --win-font: 'Arial Black', Impact, sans-serif;
+  --win-bg: #fff;
+  --win-title-bg: #c00000;
+  --win-primary-bg: #c00000;
+  --win-border: 3px solid #000;
+}
+
+[data-tone='obscured'] {
+  --win-font: 'Times New Roman', serif;
+  --win-text-size: 0.75rem;
+  --win-fg: #777;
+  --win-bg: #f2f2f2;
+  --win-title-bg: #dcdcdc;
+  --win-title-fg: #999;
+  --win-primary-bg: #888;
+}
+
+[data-tone='playful'] {
+  --win-font: 'Comic Sans MS', 'Chalkboard SE', cursive;
+  --win-bg: #fff36b;
+  --win-title-bg: #ff4fb4;
+  --win-primary-bg: #00b4ff;
+  --win-shadow: 6px 6px 0 #ff4fb4;
+}
+
+[data-tone='friendly_ai'] {
+  --win-font: ui-rounded, 'SF Pro Rounded', system-ui, sans-serif;
+  --win-bg: #f3efff;
+  --win-title-bg: #7b5cff;
+  --win-primary-bg: #7b5cff;
+  --win-border: 1px solid #7b5cff;
+  --win-shadow: 0 8px 24px rgb(123 92 255 / 0.3);
+}
+
+[data-tone='protective'] {
+  --win-font: Verdana, Geneva, sans-serif;
+  --win-bg: #eef7f1;
+  --win-title-bg: #1f6b46;
+  --win-primary-bg: #1f6b46;
+}
+
+[data-tone='cooperative'] {
+  --win-font: Georgia, serif;
+  --win-bg: #fbf3e6;
+  --win-title-bg: #b5652b;
+  --win-primary-bg: #b5652b;
+}
+
+[data-tone='enticing'] {
+  --win-font: 'Didot', 'Bodoni 72', serif;
+  --win-fg: #fff;
+  --win-bg: #1a0010;
+  --win-title-bg: #ff2d6f;
+  --win-btn-fg: #fff;
+  --win-btn-bg: transparent;
+  --win-btn-border: 1px solid #ff2d6f;
+  --win-primary-bg: #ff2d6f;
+  --win-border: 1px solid #ff2d6f;
+  --win-shadow: 0 0 30px rgb(255 45 111 / 0.5);
+}

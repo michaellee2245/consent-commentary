@@ -1,0 +1,98 @@
+[
+  {
+    "id": "cookies",
+    "level": 1,
+    "title": "Cookies",
+    "receiptLabel": "Store cookies on this device",
+    "copy": {
+      "neutral": "We use cookies to improve your experience.",
+      "authoritative": "Cookies are required to continue.",
+      "obscured": "Certain technologies may be used for certain purposes.",
+      "playful": "Want a cookie? We already gave you one.",
+      "friendly_ai": "Hi! Mind if I remember you for next time?",
+      "protective": "We store cookies to keep your session safe.",
+      "cooperative": "Help us build a better site together by allowing cookies.",
+      "enticing": "Unlock a smoother experience made just for you."
+    }
+  },
+  {
+    "id": "notifications",
+    "level": 1,
+    "title": "Notifications",
+    "receiptLabel": "Send notifications",
+    "copy": {
+      "neutral": "Allow notifications from this site?",
+      "authoritative": "Enable notifications now.",
+      "obscured": "Permit occasional delivery of relevant signals.",
+      "playful": "Ding! Can we ding you?",
+      "friendly_ai": "I'd love to let you know when something new comes up!",
+      "protective": "Get alerts so you never miss something important.",
+      "cooperative": "Stay connected with the people behind this page.",
+      "enticing": "Be the first to know. Always."
+    }
+  },
+  {
+    "id": "location",
+    "level": 2,
+    "title": "Location",
+    "receiptLabel": "Access your location",
+    "copy": {
+      "neutral": "This site would like to use your location.",
+      "authoritative": "Location access is mandatory.",
+      "obscured": "Approximate positional context may be utilized.",
+      "playful": "Where in the world are you? (We kind of already know.)",
+      "friendly_ai": "Can I know where you are? It helps me help you.",
+      "protective": "We use location to keep recommendations relevant and safe.",
+      "cooperative": "Share where you are so we can meet you there.",
+      "enticing": "Discover what's waiting just around the corner."
+    }
+  },
+  {
+    "id": "reading-pace",
+    "level": 3,
+    "title": "Reading",
+    "receiptLabel": "Monitor your reading pace",
+    "copy": {
+      "neutral": "Allow us to measure how quickly you read?",
+      "authoritative": "Your reading speed will be recorded.",
+      "obscured": "Engagement duration metrics may inform future experiences.",
+      "playful": "Speed reader or slow savorer? Let us find out!",
+      "friendly_ai": "I noticed you paused there. Can I keep track?",
+      "protective": "Understanding your pace helps us avoid overwhelming you.",
+      "cooperative": "Let us learn how you read so we can write for you.",
+      "enticing": "Read faster. Feel more. Let us show you how."
+    }
+  },
+  {
+    "id": "hesitation",
+    "level": 4,
+    "title": "Hesitation",
+    "receiptLabel": "Record moments of hesitation",
+    "copy": {
+      "neutral": "Allow us to record when you hesitate?",
+      "authoritative": "Hesitation data is required for continued access.",
+      "obscured": "Pauses may be interpreted.",
+      "playful": "Um... can we track your ums?",
+      "friendly_ai": "It's okay to hesitate. Can I remember when you do?",
+      "protective": "We note hesitation only to make choices easier for you.",
+      "cooperative": "Every pause tells a story. Can we listen?",
+      "enticing": "Never second-guess yourself again."
+    }
+  },
+  {
+    "id": "memory",
+    "level": 5,
+    "title": "Memory",
+    "receiptLabel": "Retain a memory of your choosing",
+    "copy": {
+      "neutral": "Allow us to keep one of your memories?",
+      "authoritative": "Surrender one memory to proceed.",
+      "obscured": "A recollection may be retained indefinitely.",
+      "playful": "Got a spare memory? We'll keep it safe-ish.",
+      "friendly_ai": "Tell me something you remember. I'll never forget it.",
+      "protective": "Your memory is safe with us. Forever.",
+      "cooperative": "Let us remember together.",
+      "enticing": "Some memories are too precious to keep to yourself."
+    }
+  }
+]

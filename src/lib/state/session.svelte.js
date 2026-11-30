@@ -1,0 +1,93 @@
+// All state for one visit. Lives only in the browser; nothing is sent anywhere.
+
+import requests from '../data/requests.json'
+import { intensityAt } from '../engine/intensity.js'
+import { pickRequest, pickTone } from '../engine/selection.js'
+
+export const session = $state({
+  stage: 'intro', // 'intro' | 'experience' | 'receipt'
+  progress: 0,
+  windows: [], // currently open consent windows
+  decisions: [], // every response, in order — becomes the receipt
+  startedAt: null,
+  endedAt: null,
+})
+
+let uid = 0
+let z = 10
+const seen = new Set()
+
+export const intensity = () => intensityAt(session.progress)
+
+export function start() {
+  reset()
+  session.stage = 'experience'
+  session.startedAt = Date.now()
+}
+
+export function openWindow(i = intensity()) {
+  const request = pickRequest(requests, i.level, seen)
+  if (!request) return
+  seen.add(request.id)
+  session.windows.push({
+    uid: ++uid,
+    request,
+    tone: pickTone(request),
+    // position as % of viewport; the window component keeps it on-screen
+    x: Math.random(),
+    y: Math.random(),
+    z: ++z,
+    openedAt: Date.now(),
+  })
+}
+
+function record(win, response) {
+  const now = Date.now()
+  session.decisions.push({
+    requestId: win.request.id,
+    label: win.request.receiptLabel,
+    level: win.request.level,
+    tone: win.tone,
+    response, // 'accept' | 'accept_all' | 'decline'
+    at: now,
+    responseMs: now - win.openedAt,
+  })
+}
+
+/**
+ * ACCEPT / DECLINE resolve one window.
+ * ACCEPT ALL currently accepts every open window at once —
+ * an interpretation to revisit (see README "Open design decisions").
+ */
+export function respond(winUid, response) {
+  if (response === 'accept_all') {
+    for (const w of session.windows) record(w, 'accept_all')
+    session.windows = []
+    return
+  }
+  const win = session.windows.find((w) => w.uid === winUid)
+  if (!win) return
+  record(win, response)
+  session.windows = session.windows.filter((w) => w.uid !== winUid)
+}
+
+export function focusWindow(winUid) {
+  const win = session.windows.find((w) => w.uid === winUid)
+  if (win) win.z = ++z
+}
+
+export function finish() {
+  session.endedAt = Date.now()
+  session.windows = []
+  session.stage = 'receipt'
+}
+
+export function reset() {
+  session.stage = 'intro'
+  session.progress = 0
+  session.windows = []
+  session.decisions = []
+  session.startedAt = null
+  session.endedAt = null
+  seen.clear()
+}

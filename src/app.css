@@ -1,0 +1,64 @@
+/* Global tokens + reset. Tone-specific styling lives in styles/tones.css. */
+
+:root {
+  --font-body: Georgia, 'Times New Roman', serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --font-ui: system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --text-body: 400 clamp(1.05rem, 0.9rem + 0.8vw, 1.5rem) / 1.55 var(--font-body);
+  --text-display: 400 clamp(2rem, 1.2rem + 4vw, 4.5rem) / 1.05 var(--font-body);
+
+  --color-bg: #f4f2ee;
+  --color-fg: #141414;
+
+  --measure: 38rem;
+  --gutter: 16px;
+
+  /* consent window sizing */
+  --win-width: 380px;
+  --win-est-height: 200px; /* used to keep windows on-screen */
+}
+
+@media (min-width: 768px) {
+  :root {
+    --gutter: 32px;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden; /* the experience scrolls its own container (iframe-friendly) */
+}
+
+body {
+  font-family: var(--font-ui);
+  color: var(--color-fg);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
