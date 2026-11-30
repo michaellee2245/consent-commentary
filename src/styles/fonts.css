@@ -38,15 +38,11 @@
   font-display: swap;
 }
 
-/*
-  ABC Daily Slab (Light) — the scroll text. Not added yet.
-  When the file arrives, put it in public/fonts/ and uncomment:
-
+/* Scroll text — Signifier Light */
 @font-face {
-  font-family: 'ABC Daily Slab';
-  src: url('/fonts/ABCDailySlab-Light.woff2') format('woff2');
+  font-family: 'Signifier';
+  src: url('/fonts/Signifier-Light.otf') format('opentype');
   font-weight: 300;
   font-style: normal;
   font-display: swap;
 }
-*/

@@ -2,8 +2,8 @@
 
 :root {
   --font-body: Georgia, 'Times New Roman', serif;
-  /* scroll text: ABC Daily Slab Light (see styles/fonts.css); fallbacks until it's added */
-  --font-scroll: 'ABC Daily Slab', Rockwell, 'Roboto Slab', 'Courier New', serif;
+  /* scroll text: Signifier Light (see styles/fonts.css) */
+  --font-scroll: 'Signifier', Georgia, 'Times New Roman', serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
   --font-ui: system-ui, -apple-system, 'Segoe UI', sans-serif;
 

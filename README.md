@@ -46,7 +46,7 @@ src/
     icons.js              icon set (SVGs in src/assets/icons/, exported from Figma)
   styles/
     tones.css             typeface + palette per tone ([data-tone="…"]); colors are placeholders
-    fonts.css             @font-face for ABC Daily Slab (add files to public/fonts/)
+    fonts.css             @font-face for self-hosted fonts in public/fonts/
     print.css             print / save-as-PDF styling for the receipt
 ```
 
