@@ -1,15 +1,21 @@
 <script>
   import { scale } from 'svelte/transition'
   import { respond, focusWindow } from '../state/session.svelte.js'
+  import PillButton from './PillButton.svelte'
+  import Icon from './Icon.svelte'
 
   let { win } = $props()
+
+  // Placeholder: same header on every window for now.
+  const HEADER = 'MUST APPROVE TO VIEW CONTENT'
 
   const text = $derived(win.request.copy[win.tone])
 </script>
 
 <!--
-  One consent request. Structure is shared by every tone;
-  the look comes from [data-tone] variables in src/styles/tones.css.
+  One consent request — Figma "Group 60" (577 × 499 at 1440).
+  Structure is shared by every tone; colors and the request typeface come
+  from [data-tone] variables in src/styles/tones.css.
 -->
 <div
   class="window"
@@ -24,76 +30,110 @@
   transition:scale={{ duration: 120, start: 0.9 }}
 >
   <header class="titlebar">
-    <span>{win.request.title}</span>
+    <span class="circle"><Icon name="arrow-down" /></span>
+    <span class="header-text">{HEADER}</span>
+    <span class="circle"><Icon name="arrow-down" /></span>
   </header>
 
   <div class="body">
-    <p>{text}</p>
-  </div>
+    <p class="request">{text}</p>
 
-  <footer class="actions">
-    <button class="accept" onclick={() => respond(win.uid, 'accept')}>Accept</button>
-    <button class="accept-all" onclick={() => respond(win.uid, 'accept_all')}>Accept all</button>
-    <button class="decline" onclick={() => respond(win.uid, 'decline')}>Decline</button>
-  </footer>
+    <footer class="actions">
+      <PillButton label="ACCEPT" icon="check" onclick={() => respond(win.uid, 'accept')} />
+      <PillButton label="ACCEPT ALL" icon="check-double" onclick={() => respond(win.uid, 'accept_all')} />
+      <PillButton label="DECLINE" icon="x" onclick={() => respond(win.uid, 'decline')} />
+    </footer>
+  </div>
 </div>
 
 <style>
   .window {
-    --w: min(var(--win-width), calc(100vw - 2 * var(--gutter)));
+    /* Window width: 577px on the 1440px artboard, scaling with the viewport. */
+    --w: min(max(300px, 40.07vw), calc(100vw - 2 * var(--gutter)));
+    /* One Figma pixel at the current window size. Everything inside uses it. */
+    --u: calc(var(--w) / 577);
+    --stroke: calc(2.958 * var(--u));
+
     position: absolute;
     width: var(--w);
-    /* keep fully on-screen: x/y are 0–1 */
-    left: calc(var(--gutter) + var(--x) * (100% - var(--w) - 2 * var(--gutter)));
-    top: calc(var(--gutter) + var(--y) * (100% - var(--win-est-height) - 2 * var(--gutter)));
-    transform: scale(var(--scale, 1));
-    transform-origin: top left;
+    /* x/y are 0–1; translate by the same fraction so the window stays on-screen. */
+    left: calc(var(--gutter) + var(--x) * (100% - 2 * var(--gutter)));
+    top: calc(var(--gutter) + var(--y) * (100% - 2 * var(--gutter)));
+    transform: translate(calc(var(--x) * -100%), calc(var(--y) * -100%)) scale(var(--scale, 1));
     pointer-events: auto;
-
-    font-family: var(--win-font);
     color: var(--win-fg);
-    background: var(--win-bg);
-    border: var(--win-border);
-    box-shadow: var(--win-shadow);
-    backdrop-filter: blur(var(--blur, 0px));
   }
 
+  /* Phones: windows span the screen width (minus gutters). */
+  @media (max-width: 767px) {
+    .window {
+      --w: calc(100vw - 2 * var(--gutter));
+    }
+  }
+
+  /* Escalating blur of the text around each window (driven by intensity). */
+  .window::before {
+    content: '';
+    position: absolute;
+    inset: calc(-60 * var(--u));
+    z-index: -1;
+    pointer-events: none;
+    backdrop-filter: blur(var(--blur, 0px));
+    -webkit-backdrop-filter: blur(var(--blur, 0px));
+    -webkit-mask: radial-gradient(closest-side, #000 70%, transparent);
+    mask: radial-gradient(closest-side, #000 70%, transparent);
+  }
+
+  /* ── Title bar: 49px, grey, circled arrows at each end, mono header ── */
   .titlebar {
-    padding: 0.35em 0.6em;
-    font-family: var(--win-title-font, var(--win-font));
-    font-size: 0.8rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: calc(49 * var(--u));
+    margin-bottom: calc(1 * var(--u));
+    font-family: var(--win-title-font, var(--font-mono));
+    font-weight: 500;
+    font-size: calc(25 * var(--u));
+    line-height: normal;
     color: var(--win-title-fg);
     background: var(--win-title-bg);
     user-select: none;
   }
-
-  .body {
-    padding: 1rem;
+  .circle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: calc(48.56 * var(--u));
+    height: calc(48.56 * var(--u));
+    border: var(--stroke) solid currentColor;
+    border-radius: 50%;
   }
-  .body p {
-    margin: 0;
-    font-size: var(--win-text-size, 1rem);
-    line-height: 1.35;
+  .header-text {
+    white-space: nowrap;
+  }
+
+  /* ── Body: white panel, large request text, buttons flush to the edges ── */
+  .body {
+    padding: calc(21 * var(--u)) 0 calc(26 * var(--u));
+    background: var(--win-bg);
+  }
+  .request {
+    margin: 0 calc(22 * var(--u)) calc(71 * var(--u));
+    font-family: var(--win-font);
+    font-size: calc(82 * var(--u) * var(--win-text-scale, 1));
+    line-height: normal;
+    overflow-wrap: break-word;
+    hyphens: auto;
   }
 
   .actions {
     display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    padding: 0 1rem 1rem;
+    justify-content: space-between;
+    font-size: calc(24.776 * var(--u));
   }
-  .actions button {
-    flex: 1 1 auto;
-    padding: 0.45em 0.8em;
-    font-size: 0.75rem;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--win-btn-fg);
-    background: var(--win-btn-bg);
-    border: var(--win-btn-border);
-  }
-  .actions .accept-all {
-    color: var(--win-primary-fg);
-    background: var(--win-primary-bg);
+  /* Neighbouring buttons overlap slightly in Figma (~2.2px). */
+  .actions > :global(* + *) {
+    margin-left: calc(-2.2 * var(--u));
   }
 </style>

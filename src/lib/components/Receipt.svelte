@@ -30,7 +30,7 @@
           <span class="n">{String(n + 1).padStart(3, '0')}</span>
           <span class="label">{item.label}</span>
           <span class="resp">{LABELS[item.response]}</span>
-          <span class="meta">{time(item.at)} · {toneById[item.tone]?.label} · {secs(item.responseMs)}</span>
+          <span class="meta">{item.category} · {toneById[item.tone]?.label} · {time(item.at)} · {secs(item.responseMs)}</span>
         </li>
       {:else}
         <li class="empty">No requests answered.</li>

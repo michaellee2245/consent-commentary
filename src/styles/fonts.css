@@ -1,0 +1,20 @@
+/*
+  Custom typefaces.
+
+  ABC Daily Slab (Light) — the scroll text. Not yet licensed/added.
+  When the files arrive:
+    1. put them in public/fonts/ (woff2 preferred)
+    2. uncomment the @font-face below and match the filename
+  The stack in app.css (--font-scroll) already lists 'ABC Daily Slab' first,
+  so nothing else needs to change.
+*/
+
+/*
+@font-face {
+  font-family: 'ABC Daily Slab';
+  src: url('/fonts/ABCDailySlab-Light.woff2') format('woff2');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+*/

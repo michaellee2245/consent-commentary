@@ -4,9 +4,8 @@
 const clamp = (v, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, v))
 const lerp = (a, b, t) => a + (b - a) * t
 
-export const MAX_LEVEL = 5
-
-export function intensityAt(progress) {
+// maxLevel = number of escalation levels in the data (one per Category)
+export function intensityAt(progress, maxLevel = 1) {
   const t = clamp(progress)
   const e = t * t // ease-in: slow start, steep finish
 
@@ -21,7 +20,7 @@ export function intensityAt(progress) {
     // visual escalation, consumed as CSS variables
     scale: lerp(1, 1.35, e),
     blur: lerp(0, 10, e), // px of backdrop blur behind windows
-    // which tier of requests is unlocked (1 = familiar … 5 = speculative)
-    level: 1 + Math.floor(t * (MAX_LEVEL - 0.001)),
+    // which tier of requests is unlocked (1 = first Category in the sheet)
+    level: 1 + Math.floor(t * (maxLevel - 0.001)),
   }
 }

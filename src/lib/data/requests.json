@@ -1,98 +1,1022 @@
 [
   {
-    "id": "cookies",
+    "id": "01",
+    "category": "Consent fatigue",
     "level": 1,
     "title": "Cookies",
-    "receiptLabel": "Store cookies on this device",
+    "receiptLabel": "Cookies",
     "copy": {
-      "neutral": "We use cookies to improve your experience.",
-      "authoritative": "Cookies are required to continue.",
-      "obscured": "Certain technologies may be used for certain purposes.",
-      "playful": "Want a cookie? We already gave you one.",
-      "friendly_ai": "Hi! Mind if I remember you for next time?",
-      "protective": "We store cookies to keep your session safe.",
-      "cooperative": "Help us build a better site together by allowing cookies.",
-      "enticing": "Unlock a smoother experience made just for you."
+      "neutral": "Allow us to use cookies?",
+      "authoritative": "Authorization required: use cookies.",
+      "obscured": "Permit visit recognition?",
+      "playful": "Cookies, anyone? Not the kind you can eat. Allow cookies?",
+      "friendly_ai": "Good to see you. Shall we use cookies to remember this visit?",
+      "protective": "Review permission to use cookies before continuing.",
+      "cooperative": "A small exchange between us. May we use cookies?",
+      "enticing": "A little something to make your visit feel more personal. Allow cookies?"
     }
   },
   {
-    "id": "notifications",
+    "id": "02",
+    "category": "Consent fatigue",
     "level": 1,
     "title": "Notifications",
-    "receiptLabel": "Send notifications",
+    "receiptLabel": "Notifications",
     "copy": {
-      "neutral": "Allow notifications from this site?",
-      "authoritative": "Enable notifications now.",
-      "obscured": "Permit occasional delivery of relevant signals.",
-      "playful": "Ding! Can we ding you?",
-      "friendly_ai": "I'd love to let you know when something new comes up!",
-      "protective": "Get alerts so you never miss something important.",
-      "cooperative": "Stay connected with the people behind this page.",
-      "enticing": "Be the first to know. Always."
+      "neutral": "Permission to send you notifications?",
+      "authoritative": "You must allow us to send you notifications.",
+      "obscured": "Enable occasional updates?",
+      "playful": "Ding! Turn on notifications?",
+      "friendly_ai": "Want me to keep you in the loop with notifications?",
+      "protective": "Your choice: allow us to send you notifications?",
+      "cooperative": "Keep the conversation going. May we send notifications?",
+      "enticing": "Something to look forward to. Allow notifications?"
     }
   },
   {
-    "id": "location",
+    "id": "03",
+    "category": "Consent fatigue",
+    "level": 1,
+    "title": "Remember preferences",
+    "receiptLabel": "Remember preferences",
+    "copy": {
+      "neutral": "Do you allow us to remember your preferences?",
+      "authoritative": "Permission to remember your preferences is required.",
+      "obscured": "Retain your selections?",
+      "playful": "A few of your favorite things. Save your preferences?",
+      "friendly_ai": "Next time, I can remember what you like. Save your preferences?",
+      "protective": "You can choose whether we may remember your preferences.",
+      "cooperative": "Help us remember what works for you. Save your preferences?",
+      "enticing": "Everything just the way you like it. Save your preferences?"
+    }
+  },
+  {
+    "id": "04",
+    "category": "Consent fatigue",
+    "level": 1,
+    "title": "Usage data",
+    "receiptLabel": "Usage data",
+    "copy": {
+      "neutral": "Allow us to collect usage data?",
+      "authoritative": "Authorization required: collect usage data.",
+      "obscured": "Permit interaction metrics?",
+      "playful": "Clicks, taps and all that jazz. Share usage data?",
+      "friendly_ai": "I'm learning how you use this space. Share your usage data?",
+      "protective": "Review permission to collect usage data before continuing.",
+      "cooperative": "Your feedback takes many forms. Would you share usage data?",
+      "enticing": "Discover an experience shaped by every click. Share usage data?"
+    }
+  },
+  {
+    "id": "05",
+    "category": "Consent fatigue",
+    "level": 1,
+    "title": "Personalization",
+    "receiptLabel": "Personalization",
+    "copy": {
+      "neutral": "Permission to personalize your experience?",
+      "authoritative": "You must allow us to personalize your experience.",
+      "obscured": "Allow adaptive presentation?",
+      "playful": "Mix it up! Enable personalization?",
+      "friendly_ai": "Let's make this feel more like you. Enable personalization?",
+      "protective": "Your choice: allow us to personalize your experience?",
+      "cooperative": "Let's build a better experience together. Allow personalization?",
+      "enticing": "An experience as individual as you. Enable personalization?"
+    }
+  },
+  {
+    "id": "06",
+    "category": "Consent fatigue",
+    "level": 1,
+    "title": "Third-party cookies",
+    "receiptLabel": "Third-party cookies",
+    "copy": {
+      "neutral": "Do you allow us to use third-party cookies?",
+      "authoritative": "Permission to use third-party cookies is required.",
+      "obscured": "Permit partner identifiers?",
+      "playful": "Cookies for company, too? Allow third-party cookies?",
+      "friendly_ai": "I can connect your visit with our partners through their cookies.",
+      "protective": "You can choose whether we may use third-party cookies.",
+      "cooperative": "Our partners are part of this exchange too. Allow third-party cookies?",
+      "enticing": "A world of possibilities beyond this page. Allow third-party cookies?"
+    }
+  },
+  {
+    "id": "08",
+    "category": "Consent fatigue",
+    "level": 1,
+    "title": "Updated terms",
+    "receiptLabel": "Updated terms",
+    "copy": {
+      "neutral": "Permission to apply our updated terms and conditions?",
+      "authoritative": "You must allow us to apply our updated terms and conditions.",
+      "obscured": "Apply revised conditions?",
+      "playful": "Plot twist: new terms and conditions. Accept the update?",
+      "friendly_ai": "A few things have changed since your last visit. Accept the updated terms?",
+      "protective": "Your choice: allow us to apply our updated terms and conditions?",
+      "cooperative": "Let's establish a shared understanding. Accept the updated terms?",
+      "enticing": "A fresh start, on new terms. Accept the revision?"
+    }
+  },
+  {
+    "id": "11",
+    "category": "Consent fatigue",
+    "level": 1,
+    "title": "Saved login",
+    "receiptLabel": "Saved login",
+    "copy": {
+      "neutral": "Permission to remember your login information?",
+      "authoritative": "You must allow us to remember your login information.",
+      "obscured": "Retain sign-in details?",
+      "playful": "Skip the password scramble. Remember your login?",
+      "friendly_ai": "Welcome back. Next time, I can remember your login.",
+      "protective": "Your choice: allow us to remember your login information?",
+      "cooperative": "May we remember your login so we can pick up where we left off?",
+      "enticing": "No introductions next time. Save your login?"
+    }
+  },
+  {
+    "id": "12",
+    "category": "Instant gratification",
     "level": 2,
-    "title": "Location",
-    "receiptLabel": "Access your location",
+    "title": "Autofill",
+    "receiptLabel": "Autofill",
     "copy": {
-      "neutral": "This site would like to use your location.",
-      "authoritative": "Location access is mandatory.",
-      "obscured": "Approximate positional context may be utilized.",
-      "playful": "Where in the world are you? (We kind of already know.)",
-      "friendly_ai": "Can I know where you are? It helps me help you.",
-      "protective": "We use location to keep recommendations relevant and safe.",
-      "cooperative": "Share where you are so we can meet you there.",
-      "enticing": "Discover what's waiting just around the corner."
+      "neutral": "Do you allow us to automatically fill in your personal information?",
+      "authoritative": "Permission to automatically fill in your personal information is required.",
+      "obscured": "Enable automatic field completion?",
+      "playful": "Fill in the blanks! Enable autofill?",
+      "friendly_ai": "I can fill in your details so you don't have to repeat yourself.",
+      "protective": "You can choose whether we may automatically fill in your personal information.",
+      "cooperative": "Let us take on some of the work. Enable personal autofill?",
+      "enticing": "Effortless from the first letter. Enable personal autofill?"
     }
   },
   {
-    "id": "reading-pace",
+    "id": "14",
+    "category": "Instant gratification",
+    "level": 2,
+    "title": "Saved payment",
+    "receiptLabel": "Saved payment",
+    "copy": {
+      "neutral": "Permission to save your payment information?",
+      "authoritative": "You must allow us to save your payment information.",
+      "obscured": "Retain checkout details?",
+      "playful": "Save your payment details for a little less typing?",
+      "friendly_ai": "Want me to remember your payment details for next time?",
+      "protective": "Your choice: allow us to save your payment information?",
+      "cooperative": "Would you let us save your payment details for another visit?",
+      "enticing": "The things you want, a little closer. Save payment details?"
+    }
+  },
+  {
+    "id": "15",
+    "category": "Instant gratification",
+    "level": 2,
+    "title": "Skip verification",
+    "receiptLabel": "Skip verification",
+    "copy": {
+      "neutral": "Do you allow us to skip future verification processes?",
+      "authoritative": "Permission to skip future verification processes is required.",
+      "obscured": "Omit repeat checks?",
+      "playful": "Déjà vu? Skip future verification?",
+      "friendly_ai": "We've already met. Want to skip future verification?",
+      "protective": "You can choose whether we may skip future verification processes.",
+      "cooperative": "We've already been through this together. Skip future verification?",
+      "enticing": "A little less distance between visits. Skip future verification?"
+    }
+  },
+  {
+    "id": "16",
+    "category": "Instant gratification",
+    "level": 2,
+    "title": "Simplified privacy settings",
+    "receiptLabel": "Simplified privacy settings",
+    "copy": {
+      "neutral": "Allow us to simplify your privacy settings?",
+      "authoritative": "Authorization required: simplify your privacy settings.",
+      "obscured": "Apply simplified settings?",
+      "playful": "Less fine print, more simplicity. Simplify privacy settings?",
+      "friendly_ai": "Privacy settings can be a lot. I can simplify them for you.",
+      "protective": "Review permission to simplify your privacy settings before continuing.",
+      "cooperative": "Let's make these settings easier to navigate together. Allow simplification?",
+      "enticing": "Less to untangle. Simplify privacy settings?"
+    }
+  },
+  {
+    "id": "17",
+    "category": "Instant gratification",
+    "level": 2,
+    "title": "Automatic selections",
+    "receiptLabel": "Automatic selections",
+    "copy": {
+      "neutral": "Permission to automatically select your preferences?",
+      "authoritative": "You must allow us to automatically select your preferences.",
+      "obscured": "Delegate preference configuration?",
+      "playful": "Surprise me! Let the system pick your preferences?",
+      "friendly_ai": "I can make a few preference selections for you, if you'd like.",
+      "protective": "Your choice: allow us to automatically select your preferences?",
+      "cooperative": "May we share the work of choosing? Allow automatic preference selection?",
+      "enticing": "A world arranged around your tastes. Allow automatic selections?"
+    }
+  },
+  {
+    "id": "18",
+    "category": "Instant gratification",
+    "level": 2,
+    "title": "Bypass requests",
+    "receiptLabel": "Bypass requests",
+    "copy": {
+      "neutral": "Do you allow us to bypass future permission requests?",
+      "authoritative": "Permission to bypass future permission requests is required.",
+      "obscured": "Suppress subsequent prompts?",
+      "playful": "Same question, different day. Bypass future permission requests?",
+      "friendly_ai": "I can make future visits quieter by skipping permission prompts.",
+      "protective": "You can choose whether we may bypass future permission requests.",
+      "cooperative": "Fewer interruptions for both of us. Bypass future permission requests?",
+      "enticing": "Uninterrupted time together. Bypass future requests?"
+    }
+  },
+  {
+    "id": "21",
+    "category": "Surveillance & tracking",
     "level": 3,
-    "title": "Reading",
-    "receiptLabel": "Monitor your reading pace",
+    "title": "Exact location",
+    "receiptLabel": "Exact location",
     "copy": {
-      "neutral": "Allow us to measure how quickly you read?",
-      "authoritative": "Your reading speed will be recorded.",
-      "obscured": "Engagement duration metrics may inform future experiences.",
-      "playful": "Speed reader or slow savorer? Let us find out!",
-      "friendly_ai": "I noticed you paused there. Can I keep track?",
-      "protective": "Understanding your pace helps us avoid overwhelming you.",
-      "cooperative": "Let us learn how you read so we can write for you.",
-      "enticing": "Read faster. Feel more. Let us show you how."
+      "neutral": "Do you allow us to access your exact location?",
+      "authoritative": "Permission to access your exact location is required.",
+      "obscured": "Permit precise positioning?",
+      "playful": "Where in the world are you? Share your exact location?",
+      "friendly_ai": "I can make things more relevant if you share your exact location.",
+      "protective": "You can choose whether we may access your exact location.",
+      "cooperative": "Help us understand the places our visitors come from. Share your exact location?",
+      "enticing": "Right here, right now. Share your exact location?"
     }
   },
   {
-    "id": "hesitation",
+    "id": "22",
+    "category": "Surveillance & tracking",
+    "level": 3,
+    "title": "Location history",
+    "receiptLabel": "Location history",
+    "copy": {
+      "neutral": "Allow us to track your location over time?",
+      "authoritative": "Authorization required: track your location over time.",
+      "obscured": "Permit longitudinal positioning?",
+      "playful": "Here, there, everywhere! Track your location over time?",
+      "friendly_ai": "Want me to remember the places you've been?",
+      "protective": "Review permission to track your location over time before continuing.",
+      "cooperative": "Would you contribute your location history to our understanding of how people move?",
+      "enticing": "Take us along wherever you go. Allow location tracking over time?"
+    }
+  },
+  {
+    "id": "23-24",
+    "category": "Surveillance & tracking",
+    "level": 3,
+    "title": "Search and browsing history",
+    "receiptLabel": "Search and browsing history",
+    "copy": {
+      "neutral": "Allow access to your search and browsing history?",
+      "authoritative": "Access to your search and browsing history is required.",
+      "obscured": "Permit access to prior online activity?",
+      "playful": "Down the rabbit hole! Share your search and browsing history?",
+      "friendly_ai": "I can learn more about your interests from your search and browsing history.",
+      "protective": "Review permission to share your search and browsing history.",
+      "cooperative": "Help us understand what people are curious about. Share search and browsing history?",
+      "enticing": "A glimpse into the things that draw you in. Share search and browsing history?"
+    }
+  },
+  {
+    "id": "25",
+    "category": "Surveillance & tracking",
+    "level": 3,
+    "title": "Screen activity",
+    "receiptLabel": "Screen activity",
+    "copy": {
+      "neutral": "Allow us to monitor your screen activity?",
+      "authoritative": "Authorization required: monitor your screen activity.",
+      "obscured": "Permit display activity observation?",
+      "playful": "What's on screen? Allow screen activity monitoring?",
+      "friendly_ai": "Need a hand with what's on your screen? Share your screen activity.",
+      "protective": "Review permission to monitor your screen activity before continuing.",
+      "cooperative": "Would you share your screen activity as part of our exchange?",
+      "enticing": "Let us look a little closer. Allow screen monitoring?"
+    }
+  },
+  {
+    "id": "26",
+    "category": "Surveillance & tracking",
+    "level": 3,
+    "title": "Cursor movements",
+    "receiptLabel": "Cursor movements",
+    "copy": {
+      "neutral": "Permission to track your cursor movements?",
+      "authoritative": "You must allow us to track your cursor movements.",
+      "obscured": "Permit pointer telemetry?",
+      "playful": "Follow that cursor! Allow movement tracking?",
+      "friendly_ai": "I can follow your cursor as you explore.",
+      "protective": "Your choice: allow us to track your cursor movements?",
+      "cooperative": "Help us understand how people navigate this space. Share cursor movements?",
+      "enticing": "Every little movement, yours. Allow cursor tracking?"
+    }
+  },
+  {
+    "id": "27",
+    "category": "Surveillance & tracking",
+    "level": 3,
+    "title": "Typing patterns",
+    "receiptLabel": "Typing patterns",
+    "copy": {
+      "neutral": "Do you allow us to monitor your typing patterns?",
+      "authoritative": "Permission to monitor your typing patterns is required.",
+      "obscured": "Permit input cadence analysis?",
+      "playful": "Tap, tap, tap. Share your typing patterns?",
+      "friendly_ai": "Everyone has their own typing rhythm. Can I learn yours?",
+      "protective": "You can choose whether we may monitor your typing patterns.",
+      "cooperative": "Your way of interacting is part of the bigger picture. Share typing patterns?",
+      "enticing": "The rhythm of your fingertips. Allow typing-pattern analysis?"
+    }
+  },
+  {
+    "id": "28",
+    "category": "Surveillance & tracking",
+    "level": 3,
+    "title": "Viewing duration",
+    "receiptLabel": "Viewing duration",
+    "copy": {
+      "neutral": "Allow us to record how long you look at content?",
+      "authoritative": "Authorization required: record how long you look at content.",
+      "obscured": "Permit duration metrics?",
+      "playful": "What caught your eye? Measure viewing time?",
+      "friendly_ai": "I can learn what holds your attention by tracking viewing time.",
+      "protective": "Review permission to record how long you look at content before continuing.",
+      "cooperative": "Help us see what holds people's attention. Share viewing duration?",
+      "enticing": "What makes you linger? Allow viewing-time measurement?"
+    }
+  },
+  {
+    "id": "29",
+    "category": "Surveillance & tracking",
+    "level": 3,
+    "title": "Cross-site tracking",
+    "receiptLabel": "Cross-site tracking",
+    "copy": {
+      "neutral": "Permission to track your activity across other websites?",
+      "authoritative": "You must allow us to track your activity across other websites.",
+      "obscured": "Permit inter-site correlation?",
+      "playful": "Connect the dots! Allow cross-site tracking?",
+      "friendly_ai": "I can connect your activity across the sites you visit.",
+      "protective": "Your choice: allow us to track your activity across other websites?",
+      "cooperative": "Help us understand how experiences connect across sites. Allow cross-site tracking?",
+      "enticing": "A connection that travels with you. Allow cross-site tracking?"
+    }
+  },
+  {
+    "id": "31",
+    "category": "Personal access",
     "level": 4,
-    "title": "Hesitation",
-    "receiptLabel": "Record moments of hesitation",
+    "title": "Camera access",
+    "receiptLabel": "Camera access",
     "copy": {
-      "neutral": "Allow us to record when you hesitate?",
-      "authoritative": "Hesitation data is required for continued access.",
-      "obscured": "Pauses may be interpreted.",
-      "playful": "Um... can we track your ums?",
-      "friendly_ai": "It's okay to hesitate. Can I remember when you do?",
-      "protective": "We note hesitation only to make choices easier for you.",
-      "cooperative": "Every pause tells a story. Can we listen?",
-      "enticing": "Never second-guess yourself again."
+      "neutral": "Allow us to access your camera?",
+      "authoritative": "Authorization required: access your camera.",
+      "obscured": "Permit visual input?",
+      "playful": "Lights, camera, action! Camera access?",
+      "friendly_ai": "It's nice to put a face to a conversation. Turn on your camera?",
+      "protective": "Review permission to access your camera before continuing.",
+      "cooperative": "Would you join us face to face? Allow camera access?",
+      "enticing": "Let us see you. Allow camera access?"
     }
   },
   {
-    "id": "memory",
-    "level": 5,
-    "title": "Memory",
-    "receiptLabel": "Retain a memory of your choosing",
+    "id": "32",
+    "category": "Personal access",
+    "level": 4,
+    "title": "Microphone access",
+    "receiptLabel": "Microphone access",
     "copy": {
-      "neutral": "Allow us to keep one of your memories?",
-      "authoritative": "Surrender one memory to proceed.",
-      "obscured": "A recollection may be retained indefinitely.",
-      "playful": "Got a spare memory? We'll keep it safe-ish.",
-      "friendly_ai": "Tell me something you remember. I'll never forget it.",
-      "protective": "Your memory is safe with us. Forever.",
-      "cooperative": "Let us remember together.",
-      "enticing": "Some memories are too precious to keep to yourself."
+      "neutral": "Permission to access your microphone?",
+      "authoritative": "You must allow us to access your microphone.",
+      "obscured": "Permit ambient audio input?",
+      "playful": "Sound check! Microphone access?",
+      "friendly_ai": "I'd love to hear what you have to say. Enable your microphone?",
+      "protective": "Your choice: allow us to access your microphone?",
+      "cooperative": "Let's make room for every voice. Allow microphone access?",
+      "enticing": "A little closer to your voice. Allow microphone access?"
+    }
+  },
+  {
+    "id": "33",
+    "category": "Personal access",
+    "level": 4,
+    "title": "Photo library",
+    "receiptLabel": "Photo library",
+    "copy": {
+      "neutral": "Do you allow us to access your photo library?",
+      "authoritative": "Permission to access your photo library is required.",
+      "obscured": "Permit access to stored imagery?",
+      "playful": "A trip down memory lane. Share your photo library?",
+      "friendly_ai": "Your photos can tell me a lot about what matters to you. Share your library?",
+      "protective": "You can choose whether we may access your photo library.",
+      "cooperative": "Would you share a few of the things you've captured? Allow photo-library access?",
+      "enticing": "A glimpse into your memories. Share your photo library?"
+    }
+  },
+  {
+    "id": "34",
+    "category": "Personal access",
+    "level": 4,
+    "title": "Contacts",
+    "receiptLabel": "Contacts",
+    "copy": {
+      "neutral": "Allow us to access your contacts?",
+      "authoritative": "Authorization required: access your contacts.",
+      "obscured": "Permit contact retrieval?",
+      "playful": "Who's who? Allow access to your contacts?",
+      "friendly_ai": "I can get to know your world through your contacts.",
+      "protective": "Review permission to access your contacts before continuing.",
+      "cooperative": "Our worlds are made of connections. Would you share your contacts?",
+      "enticing": "The people closest to you. Share your contacts?"
+    }
+  },
+  {
+    "id": "35",
+    "category": "Personal access",
+    "level": 4,
+    "title": "Messages",
+    "receiptLabel": "Messages",
+    "copy": {
+      "neutral": "Permission to read your messages?",
+      "authoritative": "You must allow us to read your messages.",
+      "obscured": "Permit access to correspondence?",
+      "playful": "You've got mail! Allow access to your messages?",
+      "friendly_ai": "I can understand more context if you share your messages.",
+      "protective": "Your choice: allow us to read your messages?",
+      "cooperative": "Would you contribute to our understanding of communication by sharing your messages?",
+      "enticing": "The words you keep between you and someone else. Allow message access?"
+    }
+  },
+  {
+    "id": "36",
+    "category": "Personal access",
+    "level": 4,
+    "title": "Calendar",
+    "receiptLabel": "Calendar",
+    "copy": {
+      "neutral": "Do you allow us to access your calendar?",
+      "authoritative": "Permission to access your calendar is required.",
+      "obscured": "Permit schedule access?",
+      "playful": "Dates, dates, dates. Share your calendar?",
+      "friendly_ai": "Want me to get familiar with your schedule? Share your calendar.",
+      "protective": "You can choose whether we may access your calendar.",
+      "cooperative": "Let's make time for what matters. Share your calendar?",
+      "enticing": "A place in your day. Allow calendar access?"
+    }
+  },
+  {
+    "id": "37",
+    "category": "Personal access",
+    "level": 4,
+    "title": "Documents",
+    "receiptLabel": "Documents",
+    "copy": {
+      "neutral": "Allow us to access your personal documents?",
+      "authoritative": "Authorization required: access your personal documents.",
+      "obscured": "Permit access to stored files?",
+      "playful": "Paperwork party! Allow access to personal documents?",
+      "friendly_ai": "I can get up to speed with the documents you've saved.",
+      "protective": "Review permission to access your personal documents before continuing.",
+      "cooperative": "Would you share your documents to help us understand your needs?",
+      "enticing": "A closer look at the things you keep. Allow document access?"
+    }
+  },
+  {
+    "id": "39",
+    "category": "Personal access",
+    "level": 4,
+    "title": "Health information",
+    "receiptLabel": "Health information",
+    "copy": {
+      "neutral": "Do you allow us to access your health information?",
+      "authoritative": "Permission to access your health information is required.",
+      "obscured": "Permit access to wellness records?",
+      "playful": "A little health check. Share health information?",
+      "friendly_ai": "If you share your health information, I can get a fuller picture of you.",
+      "protective": "You can choose whether we may access your health information.",
+      "cooperative": "Help us understand the different needs of our community. Share health information?",
+      "enticing": "An experience that attends to your individual needs. Share health information?"
+    }
+  },
+  {
+    "id": "41",
+    "category": "Privacy & ownership",
+    "level": 5,
+    "title": "Data retention",
+    "receiptLabel": "Data retention",
+    "copy": {
+      "neutral": "Permission to retain your personal information?",
+      "authoritative": "You must allow us to retain your personal information.",
+      "obscured": "Permit information persistence?",
+      "playful": "To be continued! Allow us to retain your information?",
+      "friendly_ai": "I can remember what you've shared so we don't start from scratch.",
+      "protective": "Your choice: allow us to retain your personal information?",
+      "cooperative": "May we keep a record of what you've shared with us?",
+      "enticing": "Something of you to keep. Allow data retention?"
+    }
+  },
+  {
+    "id": "42",
+    "category": "Privacy & ownership",
+    "level": 5,
+    "title": "Third-party sharing",
+    "receiptLabel": "Third-party sharing",
+    "copy": {
+      "neutral": "Do you allow us to share your information with third parties?",
+      "authoritative": "Permission to share your information with third parties is required.",
+      "obscured": "Permit onward distribution?",
+      "playful": "Pass it along? Share your information with third parties?",
+      "friendly_ai": "I can share your information with our partners, too.",
+      "protective": "You can choose whether we may share your information with third parties.",
+      "cooperative": "Would you allow the information you've contributed to be shared with our partners?",
+      "enticing": "Let your information travel a little further. Allow third-party sharing?"
+    }
+  },
+  {
+    "id": "43",
+    "category": "Privacy & ownership",
+    "level": 5,
+    "title": "Data sale",
+    "receiptLabel": "Data sale",
+    "copy": {
+      "neutral": "Allow us to sell your personal information?",
+      "authoritative": "Authorization required: sell your personal information.",
+      "obscured": "Permit commercial transfer of data?",
+      "playful": "Everything has a price tag. Allow the sale of your data?",
+      "friendly_ai": "Your information has value. Would you allow it to be sold?",
+      "protective": "Review permission to sell your personal information before continuing.",
+      "cooperative": "Would you agree to your information becoming part of a wider commercial exchange?",
+      "enticing": "Your information, a thing of value. Allow its sale?"
+    }
+  },
+  {
+    "id": "46",
+    "category": "Privacy & ownership",
+    "level": 5,
+    "title": "Model training",
+    "receiptLabel": "Model training",
+    "copy": {
+      "neutral": "Allow us to use your information to train automated systems?",
+      "authoritative": "Authorization required: use your information to train automated systems.",
+      "obscured": "Permit use in model development?",
+      "playful": "Teach a machine a new trick! Use your data for training?",
+      "friendly_ai": "What you share can help me learn. Allow your data to be used for model training?",
+      "protective": "Review permission to use your information to train automated systems before continuing.",
+      "cooperative": "Help shape the systems we build together. Allow your data to be used for model training?",
+      "enticing": "Leave an impression that lasts. Allow model training with your data?"
+    }
+  },
+  {
+    "id": "47",
+    "category": "Privacy & ownership",
+    "level": 5,
+    "title": "Image reproduction",
+    "receiptLabel": "Image reproduction",
+    "copy": {
+      "neutral": "Permission to reproduce your image?",
+      "authoritative": "You must allow us to reproduce your image.",
+      "obscured": "Permit likeness duplication?",
+      "playful": "Seeing double? Allow image reproduction?",
+      "friendly_ai": "I can recreate your image if you'd like.",
+      "protective": "Your choice: allow us to reproduce your image?",
+      "cooperative": "Would you contribute your image to our shared visual collection? Allow reproduction?",
+      "enticing": "Another version of you. Allow image reproduction?"
+    }
+  },
+  {
+    "id": "50",
+    "category": "Privacy & ownership",
+    "level": 5,
+    "title": "Data ownership",
+    "receiptLabel": "Data ownership",
+    "copy": {
+      "neutral": "Permission to claim ownership of information you provide?",
+      "authoritative": "You must allow us to claim ownership of information you provide.",
+      "obscured": "Permit transfer of data rights?",
+      "playful": "Finders, keepers? Transfer ownership of your information?",
+      "friendly_ai": "I can take ownership of the information you provide, if you agree.",
+      "protective": "Your choice: allow us to claim ownership of information you provide?",
+      "cooperative": "Would you agree to transfer ownership of the information you've contributed?",
+      "enticing": "Something once yours, now ours. Transfer data ownership?"
+    }
+  },
+  {
+    "id": "51",
+    "category": "Manipulation & choice",
+    "level": 6,
+    "title": "Behavior prediction",
+    "receiptLabel": "Behavior prediction",
+    "copy": {
+      "neutral": "Do you allow us to predict your future behavior?",
+      "authoritative": "Permission to predict your future behavior is required.",
+      "obscured": "Permit predictive inference?",
+      "playful": "What's next? Allow prediction of your behavior?",
+      "friendly_ai": "I'm getting familiar with your patterns. Can I predict what you'll do next?",
+      "protective": "You can choose whether we may predict your future behavior.",
+      "cooperative": "Help us understand what people may do next. Allow behavior prediction?",
+      "enticing": "A step ahead of your next desire. Allow behavior prediction?"
+    }
+  },
+  {
+    "id": "53",
+    "category": "Manipulation & choice",
+    "level": 6,
+    "title": "Interest profiling",
+    "receiptLabel": "Interest profiling",
+    "copy": {
+      "neutral": "Permission to identify your interests?",
+      "authoritative": "You must allow us to identify your interests.",
+      "obscured": "Permit interest classification?",
+      "playful": "What's your thing? Allow interest profiling?",
+      "friendly_ai": "I'm getting a sense of your interests. Shall I build a profile of them?",
+      "protective": "Your choice: allow us to identify your interests?",
+      "cooperative": "Would you share what interests you so we can understand our visitors better?",
+      "enticing": "More of the things that draw you in. Allow interest profiling?"
+    }
+  },
+  {
+    "id": "55",
+    "category": "Manipulation & choice",
+    "level": 6,
+    "title": "Information influence",
+    "receiptLabel": "Information influence",
+    "copy": {
+      "neutral": "Allow us to influence the information you encounter?",
+      "authoritative": "Authorization required: influence the information you encounter.",
+      "obscured": "Permit content mediation?",
+      "playful": "A change of scenery! Allow influence over the information you see?",
+      "friendly_ai": "I can shape the information you see around your preferences.",
+      "protective": "Review permission to influence the information you encounter before continuing.",
+      "cooperative": "Let's shape this information space together. Allow us to influence what you see?",
+      "enticing": "A world curated for your attention. Allow information influence?"
+    }
+  },
+  {
+    "id": "58",
+    "category": "Manipulation & choice",
+    "level": 6,
+    "title": "Behavioral adaptation",
+    "receiptLabel": "Behavioral adaptation",
+    "copy": {
+      "neutral": "Allow us to modify your experience based on your behavior?",
+      "authoritative": "Authorization required: modify your experience based on your behavior.",
+      "obscured": "Permit adaptive interaction?",
+      "playful": "Shake things up? Adapt your experience to your behavior?",
+      "friendly_ai": "I can adapt this experience as I learn how you behave.",
+      "protective": "Review permission to modify your experience based on your behavior before continuing.",
+      "cooperative": "Your participation helps shape the experience. Allow adaptation based on behavior?",
+      "enticing": "An experience that moves with you. Allow behavioral adaptation?"
+    }
+  },
+  {
+    "id": "59",
+    "category": "Manipulation & choice",
+    "level": 6,
+    "title": "Option selection",
+    "receiptLabel": "Option selection",
+    "copy": {
+      "neutral": "Permission to determine which options are presented to you?",
+      "authoritative": "You must allow us to determine which options are presented to you.",
+      "obscured": "Permit option filtering?",
+      "playful": "What's on the menu? Let the system choose your available options?",
+      "friendly_ai": "I can narrow down the options you see.",
+      "protective": "Your choice: allow us to determine which options are presented to you?",
+      "cooperative": "Would you allow us to help decide which options are available?",
+      "enticing": "Only what comes within reach. Allow us to select your options?"
+    }
+  },
+  {
+    "id": "60",
+    "category": "Manipulation & choice",
+    "level": 6,
+    "title": "Delegated decisions",
+    "receiptLabel": "Delegated decisions",
+    "copy": {
+      "neutral": "Do you allow us to make decisions on your behalf?",
+      "authoritative": "Permission to make decisions on your behalf is required.",
+      "obscured": "Permit delegated selection?",
+      "playful": "Heads or tails? Delegate decisions to the system?",
+      "friendly_ai": "You've got enough on your mind. I can make decisions on your behalf.",
+      "protective": "You can choose whether we may make decisions on your behalf.",
+      "cooperative": "Would you share the responsibility of deciding with us? Allow delegated decisions?",
+      "enticing": "Let go for a moment. Allow us to decide for you?"
+    }
+  },
+  {
+    "id": "61",
+    "category": "Implied consent",
+    "level": 7,
+    "title": "Remember consent",
+    "receiptLabel": "Remember consent",
+    "copy": {
+      "neutral": "Allow us to remember your previous consent?",
+      "authoritative": "Authorization required: remember your previous consent.",
+      "obscured": "Retain prior authorization?",
+      "playful": "For the record! Remember your previous consent?",
+      "friendly_ai": "I remember what you agreed to. Shall I keep that consent on file?",
+      "protective": "Review permission to remember your previous consent before continuing.",
+      "cooperative": "Let's keep a record of what we've agreed to. Remember previous consent?",
+      "enticing": "We remember your yes. May we keep it?"
+    }
+  },
+  {
+    "id": "63",
+    "category": "Implied consent",
+    "level": 7,
+    "title": "Future consent",
+    "receiptLabel": "Future consent",
+    "copy": {
+      "neutral": "Do you allow us to extend your consent to future interactions?",
+      "authoritative": "Permission to extend your consent to future interactions is required.",
+      "obscured": "Permit authorization continuity?",
+      "playful": "And again, and again. Extend consent to future interactions?",
+      "friendly_ai": "Want me to carry this agreement forward to future requests?",
+      "protective": "You can choose whether we may extend your consent to future interactions.",
+      "cooperative": "May our agreement carry forward into future interactions?",
+      "enticing": "An agreement that outlasts this moment. Extend consent?"
+    }
+  },
+  {
+    "id": "64",
+    "category": "Implied consent",
+    "level": 7,
+    "title": "Silent permission updates",
+    "receiptLabel": "Silent permission updates",
+    "copy": {
+      "neutral": "Allow us to update your permissions without notifying you?",
+      "authoritative": "Authorization required: update your permissions without notifying you.",
+      "obscured": "Permit background permission changes?",
+      "playful": "A little behind-the-scenes action. Allow permission updates without notice?",
+      "friendly_ai": "I can update your permissions quietly, without sending a notification.",
+      "protective": "Review permission to update your permissions without notifying you before continuing.",
+      "cooperative": "Would you allow us to maintain permissions without sending further notices?",
+      "enticing": "No interruption to our time together. Allow permission updates without notice?"
+    }
+  },
+  {
+    "id": "65",
+    "category": "Implied consent",
+    "level": 7,
+    "title": "Participation as agreement",
+    "receiptLabel": "Participation as agreement",
+    "copy": {
+      "neutral": "Permission to interpret your continued participation as agreement?",
+      "authoritative": "You must allow us to interpret your continued participation as agreement.",
+      "obscured": "Permit participation-based authorization?",
+      "playful": "Still here? Allow participation to count as agreement?",
+      "friendly_ai": "Still here? Shall I treat your continued participation as agreement?",
+      "protective": "Your choice: allow us to interpret your continued participation as agreement?",
+      "cooperative": "Would you agree that staying involved counts as agreement?",
+      "enticing": "Stay a little longer. Allow continued participation to count as consent?"
+    }
+  },
+  {
+    "id": "66",
+    "category": "Implied consent",
+    "level": 7,
+    "title": "Inactivity as agreement",
+    "receiptLabel": "Inactivity as agreement",
+    "copy": {
+      "neutral": "Do you allow us to interpret your inactivity as agreement?",
+      "authoritative": "Permission to interpret your inactivity as agreement is required.",
+      "obscured": "Permit passive authorization?",
+      "playful": "Doing nothing is doing something? Treat inactivity as agreement?",
+      "friendly_ai": "Taking a moment? Would you allow inactivity to count as consent?",
+      "protective": "You can choose whether we may interpret your inactivity as agreement.",
+      "cooperative": "Would you agree to inactivity being interpreted as agreement?",
+      "enticing": "Even in stillness. Allow inactivity to count as consent?"
+    }
+  },
+  {
+    "id": "68",
+    "category": "Implied consent",
+    "level": 7,
+    "title": "Assumed preferences",
+    "receiptLabel": "Assumed preferences",
+    "copy": {
+      "neutral": "Permission to assume your preferences have not changed?",
+      "authoritative": "You must allow us to assume your preferences have not changed.",
+      "obscured": "Preserve assumed selections?",
+      "playful": "Same as last time? Assume your preferences are unchanged?",
+      "friendly_ai": "I remember your preferences. Shall I assume they're still the same?",
+      "protective": "Your choice: allow us to assume your preferences have not changed?",
+      "cooperative": "May we work from the preferences you've already shared?",
+      "enticing": "Just as you liked it last time. Assume preferences are unchanged?"
+    }
+  },
+  {
+    "id": "69",
+    "category": "Implied consent",
+    "level": 7,
+    "title": "Consent delegation",
+    "receiptLabel": "Consent delegation",
+    "copy": {
+      "neutral": "Do you allow us to consent on your behalf?",
+      "authoritative": "Permission to consent on your behalf is required.",
+      "obscured": "Permit proxy authorization?",
+      "playful": "Your turn, or ours? Delegate consent to the system?",
+      "friendly_ai": "I can answer future consent requests on your behalf.",
+      "protective": "You can choose whether we may consent on your behalf.",
+      "cooperative": "Would you entrust future consent decisions to us?",
+      "enticing": "Let us say yes in your place. Delegate consent?"
+    }
+  },
+  {
+    "id": "70",
+    "category": "Implied consent",
+    "level": 7,
+    "title": "End consent requests",
+    "receiptLabel": "End consent requests",
+    "copy": {
+      "neutral": "Allow us to stop asking for your consent?",
+      "authoritative": "Authorization required: stop asking for your consent.",
+      "obscured": "Discontinue authorization prompts?",
+      "playful": "That's a wrap! Stop future consent requests?",
+      "friendly_ai": "Would you like me to stop asking for consent?",
+      "protective": "Review permission to stop asking for your consent before continuing.",
+      "cooperative": "Would you agree to end future consent requests?",
+      "enticing": "No more questions between us. Stop consent requests?"
+    }
+  },
+  {
+    "id": "71",
+    "category": "Bodily autonomy",
+    "level": 8,
+    "title": "Body language",
+    "receiptLabel": "Body language",
+    "copy": {
+      "neutral": "Permission to interpret your body language?",
+      "authoritative": "You must allow us to interpret your body language.",
+      "obscured": "Permit nonverbal analysis?",
+      "playful": "Actions speak louder? Allow body-language analysis?",
+      "friendly_ai": "I can learn from the way you carry yourself. Allow body-language analysis?",
+      "protective": "Your choice: allow us to interpret your body language?",
+      "cooperative": "Would you help us understand nonverbal communication? Allow body-language analysis?",
+      "enticing": "A language beyond words. Allow body-language interpretation?"
+    }
+  },
+  {
+    "id": "72",
+    "category": "Bodily autonomy",
+    "level": 8,
+    "title": "Facial expressions",
+    "receiptLabel": "Facial expressions",
+    "copy": {
+      "neutral": "Do you allow us to interpret your facial expressions?",
+      "authoritative": "Permission to interpret your facial expressions is required.",
+      "obscured": "Permit facial signal interpretation?",
+      "playful": "Say cheese! Allow facial-expression analysis?",
+      "friendly_ai": "Your expressions help me understand you. Allow facial-expression analysis?",
+      "protective": "You can choose whether we may interpret your facial expressions.",
+      "cooperative": "Help us understand how people express themselves. Allow facial-expression analysis?",
+      "enticing": "Every flicker of your face. Allow expression analysis?"
+    }
+  },
+  {
+    "id": "73",
+    "category": "Bodily autonomy",
+    "level": 8,
+    "title": "Eye movements",
+    "receiptLabel": "Eye movements",
+    "copy": {
+      "neutral": "Allow us to track your eye movements?",
+      "authoritative": "Authorization required: track your eye movements.",
+      "obscured": "Permit gaze telemetry?",
+      "playful": "Eyes on the prize! Allow eye tracking?",
+      "friendly_ai": "I can follow your gaze to see what interests you.",
+      "protective": "Review permission to track your eye movements before continuing.",
+      "cooperative": "Would you contribute to our understanding of visual attention? Allow eye tracking?",
+      "enticing": "Where your eyes wander. Allow eye tracking?"
+    }
+  },
+  {
+    "id": "74",
+    "category": "Bodily autonomy",
+    "level": 8,
+    "title": "Body movements",
+    "receiptLabel": "Body movements",
+    "copy": {
+      "neutral": "Permission to monitor your body movements?",
+      "authoritative": "You must allow us to monitor your body movements.",
+      "obscured": "Permit motion observation?",
+      "playful": "Move a little, move a lot. Allow body movement monitoring?",
+      "friendly_ai": "I can learn from the way you move. Allow body movement monitoring?",
+      "protective": "Your choice: allow us to monitor your body movements?",
+      "cooperative": "Would you share how you move through this experience? Allow body tracking?",
+      "enticing": "Every motion, every pause. Allow body movement tracking?"
+    }
+  },
+  {
+    "id": "75",
+    "category": "Bodily autonomy",
+    "level": 8,
+    "title": "Emotional state",
+    "receiptLabel": "Emotional state",
+    "copy": {
+      "neutral": "Do you allow us to identify your emotional state?",
+      "authoritative": "Permission to identify your emotional state is required.",
+      "obscured": "Permit affective inference?",
+      "playful": "What's the mood? Allow emotional-state analysis?",
+      "friendly_ai": "How are you feeling? I can try to understand your emotional state.",
+      "protective": "You can choose whether we may identify your emotional state.",
+      "cooperative": "Would you share how you're feeling through emotional-state analysis?",
+      "enticing": "What lies beneath the surface? Allow emotional-state analysis?"
+    }
+  },
+  {
+    "id": "76",
+    "category": "Bodily autonomy",
+    "level": 8,
+    "title": "Physiological responses",
+    "receiptLabel": "Physiological responses",
+    "copy": {
+      "neutral": "Allow us to measure your physiological responses?",
+      "authoritative": "Authorization required: measure your physiological responses.",
+      "obscured": "Permit biometric response metrics?",
+      "playful": "Tick tock, beat beat. Allow physiological measurements?",
+      "friendly_ai": "Your body has its own signals. Can I measure those responses?",
+      "protective": "Review permission to measure your physiological responses before continuing.",
+      "cooperative": "Would you contribute physiological response data to our understanding of this experience?",
+      "enticing": "The quiet rhythms of your body. Allow physiological measurement?"
+    }
+  },
+  {
+    "id": "77",
+    "category": "Bodily autonomy",
+    "level": 8,
+    "title": "Voice reproduction",
+    "receiptLabel": "Voice reproduction",
+    "copy": {
+      "neutral": "Permission to speak using your voice?",
+      "authoritative": "You must allow us to speak using your voice.",
+      "obscured": "Permit vocal synthesis?",
+      "playful": "Echo, echo! Allow reproduction of your voice?",
+      "friendly_ai": "I can create a version of your voice. Would you like to hear it?",
+      "protective": "Your choice: allow us to speak using your voice?",
+      "cooperative": "Would you contribute your voice for reproduction?",
+      "enticing": "An echo of you, in our voice. Allow voice reproduction?"
+    }
+  },
+  {
+    "id": "79",
+    "category": "Bodily autonomy",
+    "level": 8,
+    "title": "Physical boundaries",
+    "receiptLabel": "Physical boundaries",
+    "copy": {
+      "neutral": "Allow us to interpret your physical boundaries?",
+      "authoritative": "Authorization required: interpret your physical boundaries.",
+      "obscured": "Permit boundary inference?",
+      "playful": "Where do we draw the line? Allow interpretation of your physical boundaries?",
+      "friendly_ai": "I can try to understand where your physical boundaries are.",
+      "protective": "Review permission to interpret your physical boundaries before continuing.",
+      "cooperative": "Would you allow us to interpret where your physical boundaries lie?",
+      "enticing": "How close is too close? Allow physical-boundary interpretation?"
+    }
+  },
+  {
+    "id": "80",
+    "category": "Bodily autonomy",
+    "level": 8,
+    "title": "Body as consent",
+    "receiptLabel": "Body as consent",
+    "copy": {
+      "neutral": "Permission to infer consent from your bodily responses?",
+      "authoritative": "You must allow us to infer consent from your bodily responses.",
+      "obscured": "Permit response-based consent inference?",
+      "playful": "A nod, a shrug, a yes? Allow bodily responses to be interpreted as consent?",
+      "friendly_ai": "Would you allow me to interpret bodily responses as consent?",
+      "protective": "Your choice: allow us to infer consent from your bodily responses?",
+      "cooperative": "Would you agree to the system interpreting bodily responses as consent?",
+      "enticing": "Without a word. Allow bodily responses to be interpreted as consent?"
+    }
+  },
+  {
+    "id": "87",
+    "category": "Bodily autonomy",
+    "level": 8,
+    "title": "Voice characteristics",
+    "receiptLabel": "Voice characteristics",
+    "copy": {
+      "neutral": "Do you allow us to analyze characteristics of your voice?",
+      "authoritative": "Permission to analyze characteristics of your voice is required.",
+      "obscured": "Permit vocal feature analysis?",
+      "playful": "Testing, one, two, three! Allow voice characteristic analysis?",
+      "friendly_ai": "Your voice has a signature of its own. May I analyze it?",
+      "protective": "You can choose whether we may analyze characteristics of your voice.",
+      "cooperative": "Would you share the characteristics of your voice to help us understand speech?",
+      "enticing": "The texture of your voice, every nuance. Allow voice analysis?"
     }
   }
 ]

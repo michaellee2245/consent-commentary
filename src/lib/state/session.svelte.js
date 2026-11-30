@@ -13,11 +13,13 @@ export const session = $state({
   endedAt: null,
 })
 
+const MAX_LEVEL = Math.max(...requests.map((r) => r.level))
+
 let uid = 0
 let z = 10
 const seen = new Set()
 
-export const intensity = () => intensityAt(session.progress)
+export const intensity = () => intensityAt(session.progress, MAX_LEVEL)
 
 export function start() {
   reset()
@@ -46,6 +48,7 @@ function record(win, response) {
   session.decisions.push({
     requestId: win.request.id,
     label: win.request.receiptLabel,
+    category: win.request.category,
     level: win.request.level,
     tone: win.tone,
     response, // 'accept' | 'accept_all' | 'decline'

@@ -1,7 +1,10 @@
 // Svelte action: scrolls an overflow container on its own, while still
 // letting the participant nudge it with wheel / touch / keys.
 //
-//   <div use:autoscroll={{ speed: 30, onprogress, onend }}>
+//   <div use:autoscroll={{ duration: 300, onprogress, onend }}>
+//
+// `duration` (seconds) = time to travel the full scroll height, so pacing is
+// the same on every screen size even though the type scales with width.
 
 export function autoscroll(node, options) {
   let opts = options
@@ -27,7 +30,8 @@ export function autoscroll(node, options) {
       const dt = Math.min(0.1, (t - last) / 1000)
       // If the user scrolled manually, continue from where they left it.
       if (Math.abs(node.scrollTop - pos) > 2) pos = node.scrollTop
-      pos = Math.min(max(), pos + opts.speed * dt)
+      const speed = max() / opts.duration // px per second
+      pos = Math.min(max(), pos + speed * dt)
       node.scrollTop = pos
     }
     last = t

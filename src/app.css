@@ -2,21 +2,22 @@
 
 :root {
   --font-body: Georgia, 'Times New Roman', serif;
-  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  /* scroll text: ABC Daily Slab Light (see styles/fonts.css); fallbacks until it's added */
+  --font-scroll: 'ABC Daily Slab', Rockwell, 'Roboto Slab', 'Courier New', serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
   --font-ui: system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   --text-body: 400 clamp(1.05rem, 0.9rem + 0.8vw, 1.5rem) / 1.55 var(--font-body);
+  /* 75px on the 1440px Figma artboard, scaling with width */
+  --text-scroll: 300 clamp(1.25rem, 5.208vw, 6rem) / normal var(--font-scroll);
   --text-display: 400 clamp(2rem, 1.2rem + 4vw, 4.5rem) / 1.05 var(--font-body);
 
-  --color-bg: #f4f2ee;
-  --color-fg: #141414;
+  --color-bg: #ffffff;
+  --color-fg: #000000;
 
   --measure: 38rem;
   --gutter: 16px;
 
-  /* consent window sizing */
-  --win-width: 380px;
-  --win-est-height: 200px; /* used to keep windows on-screen */
 }
 
 @media (min-width: 768px) {

@@ -38,28 +38,33 @@ src/
       Experience.svelte   text + pop-up layer, starts the scheduler
       ScrollText.svelte   renders content/scroll-text.md
       PopupLayer.svelte   holds the open windows
-      ConsentWindow.svelte  the shared window structure (title, text, 3 buttons)
+      ConsentWindow.svelte  the shared window (Figma "Group 60"): title bar, request, 3 buttons
+      PillButton.svelte   pill label + circled icon (WITHDRAW, ACCEPT, ACCEPT ALL, DECLINE)
+      Icon.svelte         draws an icon from icons.js in the current text color
       Receipt.svelte      the itemized receipt + print button
     data/tones.js         the 8 tone ids/labels
+    icons.js              icon set (SVGs in src/assets/icons/, exported from Figma)
   styles/
-    tones.css             typeface + palette per tone ([data-tone="…"])
+    tones.css             typeface + palette per tone ([data-tone="…"]); colors are placeholders
+    fonts.css             @font-face for ABC Daily Slab (add files to public/fonts/)
     print.css             print / save-as-PDF styling for the receipt
 ```
 
 ## Editing the requests
 
-`content/requests.csv` has one row per request:
+`content/requests.csv` is the **Consent Voice Library** sheet exported as CSV, one row per request:
 
 | column | meaning |
 | --- | --- |
-| `id` | unique short id, e.g. `location` |
-| `level` | 1–5, from familiar to speculative. Higher levels unlock as the reader progresses |
-| `title` | window title-bar text |
-| `receipt_label` | how it's itemized on the receipt |
-| `neutral`, `authoritative`, `obscured`, `playful`, `friendly_ai`, `protective`, `cooperative`, `enticing` | the request copy in each tone |
+| `Request ID` | unique id (`23/24` becomes `23-24`) |
+| `Permission` | window title-bar text and the line item on the receipt |
+| `Category` | escalation level, **in the order categories first appear in the sheet**: Consent fatigue = 1 … Bodily autonomy = 8. Later levels unlock as the reader progresses |
+| `Neutral / familiar` … `Enticing` | the request copy in each of the 8 tones |
 
-Export the spreadsheet as CSV to that path. `npm run content` (also run automatically
-by dev/build) converts it and warns about any missing copy.
+To update: in Google Sheets choose File → Download → CSV, save over `content/requests.csv`, then run
+`npm run content` (dev/build also run it automatically). It prints the requests per level and
+warns about any missing copy or duplicate ids. Reorder the categories in the sheet to change
+the escalation order.
 
 ## Deploying to Vercel
 
