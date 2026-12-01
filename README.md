@@ -95,8 +95,8 @@ If you later want to stop other sites embedding it, add a `vercel.json` with a
 
 ## Open design decisions
 
-- **ACCEPT ALL**: currently accepts *every open window* at once. Alternatives: accept this
-  request plus hidden "bundled" permissions; or behave like ACCEPT.
+- **Responses**: ACCEPT closes the window; ACCEPT ALL jumps to the receipt listing every
+  request ×5; DECLINE sends the participant back to the intro screen.
 - **End condition**: currently ends when the text reaches the bottom. Could instead
   require all windows to be cleared, or keep going.
 - **Window behavior**: dragging, close buttons, windows that respawn when declined, etc.

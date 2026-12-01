@@ -9,6 +9,7 @@ export const session = $state({
   progress: 0,
   windows: [], // currently open consent windows
   decisions: [], // every response, in order — becomes the receipt
+  acceptedAll: false, // true once ACCEPT ALL is pressed — receipt lists everything
   startedAt: null,
   endedAt: null,
 })
@@ -61,20 +62,24 @@ function record(win, response) {
 }
 
 /**
- * ACCEPT / DECLINE resolve one window.
- * ACCEPT ALL currently accepts every open window at once —
- * an interpretation to revisit (see README "Open design decisions").
+ * ACCEPT      closes this window and is counted on the receipt.
+ * ACCEPT ALL  ends the experience: straight to the receipt, which then lists
+ *             every request in the library (see Receipt.svelte).
+ * DECLINE     ends the experience: straight back to the intro screen.
  */
 export function respond(winUid, response) {
-  if (response === 'accept_all') {
-    for (const w of session.windows) record(w, 'accept_all')
-    session.windows = []
-    return
-  }
   const win = session.windows.find((w) => w.uid === winUid)
   if (!win) return
   record(win, response)
-  session.windows = session.windows.filter((w) => w.uid !== winUid)
+
+  if (response === 'accept_all') {
+    session.acceptedAll = true
+    finish()
+  } else if (response === 'decline') {
+    reset()
+  } else {
+    session.windows = session.windows.filter((w) => w.uid !== winUid)
+  }
 }
 
 export function focusWindow(winUid) {
@@ -93,6 +98,7 @@ export function reset() {
   session.progress = 0
   session.windows = []
   session.decisions = []
+  session.acceptedAll = false
   session.startedAt = null
   session.endedAt = null
 }

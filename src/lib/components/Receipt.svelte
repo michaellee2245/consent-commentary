@@ -2,15 +2,23 @@
   import { session, reset } from '../state/session.svelte.js'
   import PillButton from './PillButton.svelte'
   import statement from '../../../content/receipt-statement.md?raw'
+  import requests from '../data/requests.json'
 
-  // One line per request the participant accepted (ACCEPT or ACCEPT ALL),
-  // in the order first accepted. `count` = times it was accepted, across voices.
+  // After ACCEPT ALL, every request in the library is listed at this count.
+  const ACCEPT_ALL_COUNT = 5
+
+  // Otherwise: one line per request the participant accepted, in the order
+  // first accepted. `count` = times it was accepted, across voices.
   const items = []
-  for (const d of session.decisions) {
-    if (d.response === 'decline') continue
-    const existing = items.find((i) => i.requestId === d.requestId)
-    if (existing) existing.count++
-    else items.push({ requestId: d.requestId, label: d.label, count: 1 })
+  if (session.acceptedAll) {
+    for (const r of requests) items.push({ requestId: r.id, label: r.receiptLabel, count: ACCEPT_ALL_COUNT })
+  } else {
+    for (const d of session.decisions) {
+      if (d.response === 'decline') continue
+      const existing = items.find((i) => i.requestId === d.requestId)
+      if (existing) existing.count++
+      else items.push({ requestId: d.requestId, label: d.label, count: 1 })
+    }
   }
 </script>
 
@@ -51,7 +59,7 @@
 <style>
   .receipt-page {
     /* Figma sizes at 1440, scaled with the viewport */
-    --pill-size: clamp(14px, 1.736vw, 25px); /* 25px */
+    --pill-size: clamp(12px, 1.042vw, 15px); /* 15px — 40% under Figma's 25px, matches WITHDRAW */
     --list-size: clamp(12px, 1.333vw, 19.194px); /* 19.194px */
     --rule: max(2px, 0.2056vw); /* 2.96px divider */
     --head-top: max(12px, 2.778vw); /* pills at y 40 */
@@ -69,6 +77,7 @@
   }
   .head :global(.pill-button) {
     --pill-pad: 0.8em; /* ABOUT / RECEIPT / PRINT / RESTART: label 20px in from the edge */
+    --pill-fill: #fff; /* white button only; no backing block */
   }
 
   /* ── Left: static statement ── */
@@ -81,21 +90,21 @@
     font: var(--text-scroll);
   }
 
-  /* ── Right: receipt, scrolls when long ── */
+  /* ── Right: receipt. Header stays put; only the list below it scrolls ── */
   .receipt {
     container-type: inline-size;
-    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
     border-left: var(--rule) solid #000;
   }
   .bar {
-    position: sticky;
-    top: 0;
-    z-index: 1;
+    flex: none;
     display: flex;
     justify-content: space-between;
     padding-bottom: max(16px, 5.42vw); /* list starts at y 167 */
     margin-left: calc(-0.5 * var(--rule)); /* RECEIPT pill sits on the divider */
-    background: #fff;
   }
 
   .print-title {
@@ -103,6 +112,9 @@
   }
 
   .items {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
     list-style: none;
     margin: 0;
     padding: 0 16px max(40px, 4vw) 21.53cqw; /* count column at x 875 → 155/720 */
@@ -124,7 +136,8 @@
       height: auto;
     }
     .about,
-    .receipt {
+    .receipt,
+    .items {
       overflow: visible;
     }
     .receipt {
@@ -160,6 +173,7 @@
       letter-spacing: 0.1em;
     }
     .items {
+      overflow: visible;
       padding: 0;
       font-size: 9pt;
     }

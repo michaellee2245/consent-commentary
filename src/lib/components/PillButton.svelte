@@ -6,7 +6,8 @@
    * Size it with font-size on the button or a parent (Figma reference: 25px).
    * Stroke, text and icon all follow `color`, so it works on any background.
    *
-   * --pill-pad: distance from the pill's outer edge to the label (default ≈16.5px @ 25px).
+   * --pill-pad:  distance from the pill's outer edge to the label (default ≈16.5px @ 25px).
+   * --pill-fill: resting background of the pill and circle (default transparent).
    *
    * icon:  name from src/lib/icons.js, drawn in the circle
    * glyph: a typed character for the circle instead (e.g. "?" or "+")
@@ -50,7 +51,7 @@
   .pill,
   .circle {
     border: var(--stroke) solid var(--ink);
-    background-color: transparent;
+    background-color: var(--pill-fill, transparent); /* e.g. --pill-fill: #fff for a solid button */
     transition:
       background-color 200ms ease,
       color 200ms ease;
