@@ -5,7 +5,7 @@
   // duration: seconds for the auto-scroll to travel the whole text, on any
   // screen size. This is the main control for how long the piece lasts.
   // blurred: true while any consent window is open.
-  let { onprogress, onend, blurred = false, duration = 300 } = $props()
+  let { onprogress, onend, blurred = false, duration = 240 } = $props()
 
   const paragraphs = raw
     .split(/\n\s*\n/)
@@ -26,7 +26,8 @@
     overflow-y: auto;
     overscroll-behavior: contain;
     scrollbar-width: none;
-    padding: max(64px, 7.708vw) max(16px, 2.917vw) 60dvh;
+    /* Text starts with its first line at the bottom of the screen and scrolls up. */
+    padding: calc(100dvh - 1.8em) max(16px, 2.917vw) 60dvh;
     font: var(--text-scroll);
     color: #000;
     overflow-wrap: break-word;

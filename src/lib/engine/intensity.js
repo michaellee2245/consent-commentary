@@ -4,19 +4,28 @@
 const clamp = (v, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, v))
 const lerp = (a, b, t) => a + (b - a) * t
 
+// Pop-up timing (ms). The first arrives FIRST_DELAY after the text starts;
+// the gap then shrinks from SLOWEST to FASTEST (1/s = 60 bpm).
+export const FIRST_DELAY = 6500
+const SLOWEST = 10000
+const FASTEST = 1000
+// Reading progress at which the fastest rate is reached (then held to the end).
+const RAMP_END = 0.5
+// Shape of the ramp: 1 = even, higher = slower start then steeper.
+const RAMP_CURVE = 1.5
+
 // maxLevel = number of escalation levels in the data (one per Category)
 export function intensityAt(progress, maxLevel = 1) {
   const t = clamp(progress)
-  const e = t * t // ease-in: slow start, steep finish
+  const ramp = clamp(t / RAMP_END)
+  const e = ramp ** RAMP_CURVE
 
   return {
     progress: t,
-    // ms between new pop-ups (randomised ±40% by the scheduler)
-    spawnEvery: lerp(8000, 500, e),
-    // windows allowed on screen at once
-    maxOpen: Math.round(lerp(1, 40, e)),
-    // chance a spawn produces an extra window immediately
-    burstChance: lerp(0, 0.5, e),
+    // ms until the next pop-up (steady, not randomised)
+    spawnEvery: lerp(SLOWEST, FASTEST, e),
+    // windows allowed on screen at once (new ones wait while at the limit)
+    maxOpen: Math.round(lerp(3, 40, e)),
     // size of newly opened windows
     scale: lerp(1, 1.35, e),
     // which tier of requests is unlocked (1 = first Category in the sheet)

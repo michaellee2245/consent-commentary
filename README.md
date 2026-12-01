@@ -22,6 +22,7 @@ npm run preview   # serve the built dist/ locally
 content/                  ← the files you edit most
   requests.csv            consent requests × 8 tones (exported from the spreadsheet)
   scroll-text.md          the underlying text; paragraphs separated by blank lines
+  receipt-statement.md    the statement on the left of the receipt screen
 scripts/
   build-content.js        CSV → src/lib/data/requests.json (runs before dev/build)
 src/
@@ -41,7 +42,7 @@ src/
       ConsentWindow.svelte  the shared window (Figma "Group 60"): title bar, request, 3 buttons
       PillButton.svelte   pill label + circled icon (WITHDRAW, ACCEPT, ACCEPT ALL, DECLINE)
       Icon.svelte         draws an icon from icons.js in the current text color
-      Receipt.svelte      the itemized receipt + print button
+      Receipt.svelte      split screen (Figma "Consent Site 28"): statement + itemized receipt
     data/tones.js         the 8 tone ids/labels
     icons.js              icon set (SVGs in src/assets/icons/, exported from Figma)
   styles/
@@ -60,6 +61,7 @@ src/
 | `Permission` | window title-bar text and the line item on the receipt |
 | `Category` | escalation level, **in the order categories first appear in the sheet**: Consent fatigue = 1 … Bodily autonomy = 8. Later levels unlock as the reader progresses |
 | `Neutral / familiar` … `Enticing` | the request copy in each of the 8 tones |
+| `Receipt label` *(optional)* | the receipt line, e.g. `Access to camera`. Falls back to `Permission` |
 
 To update: in Google Sheets choose File → Download → CSV, save over `content/requests.csv`, then run
 `npm run content` (dev/build also run it automatically). It prints the requests per level and

@@ -5,6 +5,8 @@
 // Expected columns (header text is matched loosely, case-insensitive):
 //   Request ID, Permission, Category, Neutral / familiar, Authoritative,
 //   Obscured, Playful, Friendly AI, Protective, Cooperative, Enticing
+// Optional: Receipt label (e.g. "Access to camera") — the line on the receipt.
+// Falls back to Permission when the column is missing or the cell is empty.
 //
 // Escalation level = order in which each Category FIRST appears in the
 // sheet (first category = level 1). Reorder rows to reorder escalation.
@@ -59,7 +61,7 @@ const requests = data.map((row, i) => {
     category,
     level: categories.indexOf(category) + 1,
     title: permission || rawId,
-    receiptLabel: permission || rawId,
+    receiptLabel: row.receipt_label?.trim() || permission || rawId,
     copy,
   }
 })

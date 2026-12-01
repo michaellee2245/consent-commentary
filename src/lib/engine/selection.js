@@ -12,15 +12,28 @@ export function pickTone(request) {
   return pick(available.length ? available : TONES).id
 }
 
+// How much more likely a request from the newest unlocked level is than an
+// older one. 1 = all unlocked requests equally likely.
+const CURRENT_LEVEL_WEIGHT = 2
+
 /**
- * Prefer unseen requests at the current level, fall back to any unseen
- * request at or below it, and finally allow repeats.
+ * Random request from every unlocked level, so requests repeat freely
+ * (they no longer wait for the whole set to be shown first). The newest level
+ * is weighted up so the escalation is still felt. A request that is already
+ * open on screen is skipped when anything else is available.
  */
-export function pickRequest(requests, level, seenIds) {
+export function pickRequest(requests, level, openIds) {
   const unlocked = requests.filter((r) => r.level <= level)
-  const unseen = unlocked.filter((r) => !seenIds.has(r.id))
-  const current = unseen.filter((r) => r.level === level)
-  return pick(current.length ? current : unseen.length ? unseen : unlocked)
+  const notOpen = unlocked.filter((r) => !openIds.has(r.id))
+  const pool = notOpen.length ? notOpen : unlocked
+
+  const weight = (r) => (r.level === level ? CURRENT_LEVEL_WEIGHT : 1)
+  let roll = Math.random() * pool.reduce((sum, r) => sum + weight(r), 0)
+  for (const r of pool) {
+    roll -= weight(r)
+    if (roll < 0) return r
+  }
+  return pool[pool.length - 1]
 }
 
 /** One of the tone's colors for the window body, plus black/white text for contrast. */

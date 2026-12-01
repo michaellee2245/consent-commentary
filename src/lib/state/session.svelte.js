@@ -17,7 +17,6 @@ const MAX_LEVEL = Math.max(...requests.map((r) => r.level))
 
 let uid = 0
 let z = 10
-const seen = new Set()
 
 export const intensity = () => intensityAt(session.progress, MAX_LEVEL)
 
@@ -28,9 +27,9 @@ export function start() {
 }
 
 export function openWindow(i = intensity()) {
-  const request = pickRequest(requests, i.level, seen)
+  const openIds = new Set(session.windows.map((w) => w.request.id))
+  const request = pickRequest(requests, i.level, openIds)
   if (!request) return
-  seen.add(request.id)
   const tone = pickTone(request)
   session.windows.push({
     uid: ++uid,
@@ -96,5 +95,4 @@ export function reset() {
   session.decisions = []
   session.startedAt = null
   session.endedAt = null
-  seen.clear()
 }

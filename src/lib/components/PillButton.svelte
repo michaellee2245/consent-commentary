@@ -7,14 +7,27 @@
    * Stroke, text and icon all follow `color`, so it works on any background.
    *
    * --pill-pad: distance from the pill's outer edge to the label (default ≈16.5px @ 25px).
+   *
+   * icon:  name from src/lib/icons.js, drawn in the circle
+   * glyph: a typed character for the circle instead (e.g. "?" or "+")
+   * as:    'button' (default) or 'div' for a non-clickable label that looks the same
    */
-  let { label, icon, onclick, ...rest } = $props()
+  let { label, icon, glyph, as = 'button', onclick, ...rest } = $props()
 </script>
 
-<button class="pill-button" {onclick} {...rest}>
+<svelte:element
+  this={as}
+  class="pill-button"
+  role={as === 'button' ? undefined : 'heading'}
+  aria-level={as === 'button' ? undefined : 2}
+  {onclick}
+  {...rest}
+>
   <span class="pill">{label}</span>
-  <span class="circle"><Icon name={icon} /></span>
-</button>
+  <span class="circle" aria-hidden={glyph ? 'true' : undefined}>
+    {#if glyph}{glyph}{:else}<Icon name={icon} />{/if}
+  </span>
+</svelte:element>
 
 <style>
   .pill-button {
@@ -63,14 +76,14 @@
 
   /* Hover: fade in a fill of the ink color; label and icon reverse to paper. */
   @media (hover: hover) {
-    .pill-button:hover :is(.pill, .circle) {
+    button.pill-button:hover :is(.pill, .circle) {
       background-color: var(--ink);
       color: var(--paper);
     }
   }
   /* Same state for keyboard focus and while pressed (touch screens). */
-  .pill-button:focus-visible :is(.pill, .circle),
-  .pill-button:active :is(.pill, .circle) {
+  button.pill-button:focus-visible :is(.pill, .circle),
+  button.pill-button:active :is(.pill, .circle) {
     background-color: var(--ink);
     color: var(--paper);
   }

@@ -1,4 +1,4 @@
-/* Print / "Save as PDF" — only the receipt is printed. */
+/* Print / "Save as PDF" — page setup. Receipt layout rules live in Receipt.svelte. */
 
 @media print {
   @page {
@@ -16,14 +16,5 @@
 
   .no-print {
     display: none !important;
-  }
-
-  .receipt-page {
-    padding: 0 !important;
-  }
-
-  .receipt {
-    width: 100% !important;
-    box-shadow: none !important;
   }
 }
