@@ -5,10 +5,10 @@ const clamp = (v, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, v))
 const lerp = (a, b, t) => a + (b - a) * t
 
 // Pop-up timing (ms). The first arrives FIRST_DELAY after the text starts;
-// the gap then shrinks from SLOWEST to FASTEST (1/s = 60 bpm).
+// the gap then shrinks from SLOWEST to FASTEST (1500 = one every 1.5 s).
 export const FIRST_DELAY = 6500
-const SLOWEST = 10000
-const FASTEST = 1000
+const SLOWEST = 8000
+const FASTEST = 1500
 // Reading progress at which the fastest rate is reached (then held to the end).
 const RAMP_END = 0.5
 // Shape of the ramp: 1 = even, higher = slower start then steeper.
