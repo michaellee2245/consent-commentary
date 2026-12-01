@@ -37,6 +37,8 @@ export function openWindow(i = intensity()) {
     request,
     tone,
     ...pickColors(tone), // bg, fg
+    // Scale is fixed when the window appears (not re-computed every scroll frame).
+    scale: Math.round(i.scale * 100) / 100,
     // position as % of viewport; the window component keeps it on-screen
     x: Math.random(),
     y: Math.random(),

@@ -4,7 +4,8 @@
   sets --win-bg / --win-fg inline, with black/white text chosen for contrast).
 
   Sizes and line-heights are taken relative to the Arial sample in the legend
-  (149.17px), so every tone keeps the same optical size at the window's 82px.
+  (149.17px), so every tone keeps the same optical size at the window's 82px
+  (before the window's overall --win-size scale).
 
   Variables read by ConsentWindow.svelte:
     --win-font            font-family

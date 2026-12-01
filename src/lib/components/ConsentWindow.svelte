@@ -28,6 +28,7 @@
   style:--y={win.y}
   style:--win-bg={win.bg}
   style:--win-fg={win.fg}
+  style:--scale={win.scale}
   style:z-index={win.z}
   onpointerdown={() => focusWindow(win.uid)}
   transition:scale={{ duration: 120, start: 0.9 }}
@@ -51,8 +52,10 @@
 
 <style>
   .window {
-    /* Window width: 577px on the 1440px artboard, scaling with the viewport. */
-    --w: min(max(300px, 40.07vw), calc(100vw - 2 * var(--gutter)));
+    /* Overall window size relative to Figma "Group 60" (577px wide at 1440). */
+    --win-size: 0.65;
+    /* → 375px wide at 1440, scaling with the viewport. */
+    --w: min(max(300px, calc(40.07vw * var(--win-size))), calc(100vw - 2 * var(--gutter)));
     /* One Figma pixel at the current window size. Everything inside uses it. */
     --u: calc(var(--w) / 577);
     --stroke: calc(2.958 * var(--u));
@@ -72,19 +75,6 @@
     .window {
       --w: calc(100vw - 2 * var(--gutter));
     }
-  }
-
-  /* Escalating blur of the text around each window (driven by intensity). */
-  .window::before {
-    content: '';
-    position: absolute;
-    inset: calc(-60 * var(--u));
-    z-index: -1;
-    pointer-events: none;
-    backdrop-filter: blur(var(--blur, 0px));
-    -webkit-backdrop-filter: blur(var(--blur, 0px));
-    -webkit-mask: radial-gradient(closest-side, #000 70%, transparent);
-    mask: radial-gradient(closest-side, #000 70%, transparent);
   }
 
   /* ── Title bar: 49px, grey, circled arrows at each end, mono header ── */
@@ -131,9 +121,9 @@
     font-variation-settings: var(--win-font-variation, normal);
     text-transform: var(--win-text-transform, none);
     line-height: var(--win-line-height, normal);
+    hyphens: none;
+    /* Words wrap whole; only a single word wider than the window breaks (no hyphen). */
     overflow-wrap: break-word;
-    hyphens: auto;
-    hyphenate-limit-chars: 10 4 4; /* only split long words, never e.g. "access" */
   }
 
   .actions {

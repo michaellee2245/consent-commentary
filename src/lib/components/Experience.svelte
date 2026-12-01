@@ -6,7 +6,7 @@
   import PopupLayer from './PopupLayer.svelte'
   import PillButton from './PillButton.svelte'
 
-  const i = $derived(intensity())
+  const level = $derived(intensity().level)
 
   onMount(() => {
     const scheduler = createScheduler({
@@ -19,13 +19,12 @@
   })
 </script>
 
-<div
-  class="experience"
-  style:--scale={i.scale}
-  style:--blur="{i.blur}px"
-  data-level={i.level}
->
-  <ScrollText onprogress={(p) => (session.progress = p)} onend={finish} />
+<div class="experience" data-level={level}>
+  <ScrollText
+    blurred={session.windows.length > 0}
+    onprogress={(p) => (session.progress = p)}
+    onend={finish}
+  />
   <PopupLayer />
   <!-- Placeholder behavior: withdrawing ends the experience and shows the receipt. -->
   <div class="withdraw">

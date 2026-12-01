@@ -17,9 +17,8 @@ export function intensityAt(progress, maxLevel = 1) {
     maxOpen: Math.round(lerp(1, 40, e)),
     // chance a spawn produces an extra window immediately
     burstChance: lerp(0, 0.5, e),
-    // visual escalation, consumed as CSS variables
+    // size of newly opened windows
     scale: lerp(1, 1.35, e),
-    blur: lerp(0, 10, e), // px of backdrop blur behind windows
     // which tier of requests is unlocked (1 = first Category in the sheet)
     level: 1 + Math.floor(t * (maxLevel - 0.001)),
   }
