@@ -1,6 +1,6 @@
 <script>
   import { onMount } from 'svelte'
-  import { session, intensity, openWindow, finish } from '../state/session.svelte.js'
+  import { session, intensity, openWindow, finish, withdraw } from '../state/session.svelte.js'
   import { createScheduler } from '../engine/scheduler.js'
   import ScrollText from './ScrollText.svelte'
   import PopupLayer from './PopupLayer.svelte'
@@ -26,9 +26,9 @@
     onend={finish}
   />
   <PopupLayer />
-  <!-- Placeholder behavior: withdrawing ends the experience and shows the receipt. -->
+  <!-- Withdrawing turns off camera/microphone and shows the receipt. -->
   <div class="withdraw">
-    <PillButton label="WITHDRAW" icon="x-tall" onclick={finish} style="--pill-pad: 0.82em; --pill-fill: #fff" />
+    <PillButton label="WITHDRAW" icon="x-tall" onclick={withdraw} style="--pill-pad: 0.82em; --pill-fill: #fff" />
   </div>
 </div>
 

@@ -1,0 +1,21 @@
+// Requests that trigger something REAL when the participant presses ACCEPT
+// (never ACCEPT ALL). Keyed by Request ID from the voice library (as text —
+// keep the quotes so "02" stays "02").
+//
+//   camera         → browser camera prompt; live camera panel (random spot, draggable)
+//   microphone     → browser microphone prompt; live audio-wave panel (random spot, draggable)
+//   location       → browser location prompt; nearest city + coordinates panel (random spot, draggable)
+//   cursor         → (no browser permission exists) a fading dashed trail follows the cursor
+//   notifications  → browser notification prompt; bell + accepted-count badge, top-right
+//
+// Nothing is recorded, stored or sent. All of it stops when the experience ends
+// (DECLINE, WITHDRAW, ACCEPT ALL or the end of the text) and never shows on the receipt.
+
+export const BROWSER_PERMISSIONS = {
+  '02': 'notifications', // Notifications
+  '21': 'location', // Exact location
+  '22': 'location', // Location history
+  '26': 'cursor', // Cursor movements
+  '31': 'camera', // Camera access
+  '32': 'microphone', // Microphone access
+}

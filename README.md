@@ -84,9 +84,12 @@ Add an **Embed** element in Webflow:
   src="https://YOUR-PROJECT.vercel.app"
   title="Consent"
   style="width:100%;height:100vh;border:0;display:block"
-  allow="fullscreen"
+  allow="camera; microphone; geolocation; fullscreen"
 ></iframe>
 ```
+
+**`allow="camera; microphone; geolocation"` is required**: without it the browser silently
+blocks the real camera / microphone / location requests inside the iframe (see `src/lib/data/permissions.js`).
 
 The experience scrolls inside its own container rather than the page, so it behaves the
 same inside an iframe. Printing from inside the iframe prints only the iframe's content.
@@ -102,3 +105,9 @@ If you later want to stop other sites embedding it, add a `vercel.json` with a
 - **Window behavior**: dragging, close buttons, windows that respawn when declined, etc.
 - **Fonts**: tones.css uses system-font placeholders. Put licensed webfonts in
   `public/fonts/` and declare them with `@font-face`.
+
+## Credits
+
+- City names for the location card: [GeoNames](https://www.geonames.org) (CC BY 4.0),
+  bundled in `src/lib/data/cities.json` (rebuild with `scripts/build-cities.js`). The nearest
+  city is worked out in the browser; the participant's location is never sent anywhere.

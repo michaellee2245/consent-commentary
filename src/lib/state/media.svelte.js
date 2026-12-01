@@ -1,0 +1,111 @@
+// Real device access / effects for the requests in data/permissions.js.
+// Everything is only ever shown back to the participant on screen: nothing is
+// recorded, stored or sent anywhere. All of it stops when the experience ends.
+
+export const media = $state({
+  camera: null, // MediaStream (video) while the camera panel is showing
+  mic: null, // MediaStream (audio) while the microphone panel is showing
+  location: null, // { lat, lon, accuracy } while the location panel is showing
+  cursor: false, // cursor trail on
+  notifications: false, // bell + badge on
+})
+
+let audioCtx = null
+let geoWatch = null
+// Bumped by stopMedia() so a permission prompt that resolves afterwards
+// (e.g. the participant declined while the browser was still asking) is discarded.
+let generation = 0
+
+export const getAudioContext = () => audioCtx
+
+const hasUserMedia = () => !!navigator.mediaDevices?.getUserMedia
+
+/** Must be called from inside a click handler (browsers require a user gesture). */
+export function requestMedia(kind) {
+  if (kind === 'camera') return requestCamera()
+  if (kind === 'microphone') return requestMic()
+  if (kind === 'location') return requestLocation()
+  if (kind === 'cursor') media.cursor = true
+  if (kind === 'notifications') return requestNotifications()
+}
+
+async function requestCamera() {
+  if (media.camera || !hasUserMedia()) return
+  const gen = generation
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: 'user', width: { ideal: 1280 }, height: { ideal: 720 } },
+      audio: false,
+    })
+    if (gen !== generation || media.camera) return stopStream(stream)
+    media.camera = stream
+  } catch {
+    // Denied or unavailable — the piece simply carries on.
+  }
+}
+
+async function requestMic() {
+  if (media.mic || !hasUserMedia()) return
+  // Create the audio context synchronously, during the click (needed on iOS).
+  audioCtx ??= new AudioContext()
+  const gen = generation
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true, video: false })
+    if (gen !== generation || media.mic) return stopStream(stream)
+    await audioCtx?.resume()
+    media.mic = stream
+  } catch {
+    // Denied or unavailable.
+  }
+}
+
+function requestLocation() {
+  if (geoWatch !== null || !navigator.geolocation) return
+  const gen = generation
+  geoWatch = navigator.geolocation.watchPosition(
+    (pos) => {
+      if (gen !== generation) return
+      const { latitude: lat, longitude: lon, accuracy } = pos.coords
+      media.location = { lat, lon, accuracy }
+    },
+    () => {
+      // Denied or unavailable.
+      if (gen === generation) clearGeo()
+    },
+    { enableHighAccuracy: true },
+  )
+}
+
+function requestNotifications() {
+  // The bell shows whatever the browser answers: browsers refuse to even ask
+  // from inside a cross-origin iframe (the Webflow embed), so the in-piece
+  // ACCEPT is what counts. The real prompt appears when the site is opened directly.
+  media.notifications = true
+  if ('Notification' in window && Notification.permission === 'default') {
+    Notification.requestPermission().catch(() => {})
+  }
+}
+
+function stopStream(stream) {
+  stream?.getTracks().forEach((t) => t.stop())
+}
+
+function clearGeo() {
+  if (geoWatch !== null) navigator.geolocation.clearWatch(geoWatch)
+  geoWatch = null
+}
+
+/** Turn everything off and release the devices. */
+export function stopMedia() {
+  generation++
+  stopStream(media.camera)
+  stopStream(media.mic)
+  clearGeo()
+  media.camera = null
+  media.mic = null
+  media.location = null
+  media.cursor = false
+  media.notifications = false
+  audioCtx?.close()
+  audioCtx = null
+}

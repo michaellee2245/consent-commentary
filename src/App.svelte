@@ -3,6 +3,10 @@
   import Intro from './lib/components/Intro.svelte'
   import Experience from './lib/components/Experience.svelte'
   import Receipt from './lib/components/Receipt.svelte'
+  import LivePanels from './lib/components/LivePanels.svelte'
+  import CursorTrail from './lib/components/CursorTrail.svelte'
+  import NotificationBell from './lib/components/NotificationBell.svelte'
+  import { media } from './lib/state/media.svelte.js'
 </script>
 
 <main class="app" data-stage={session.stage}>
@@ -14,6 +18,14 @@
     <Receipt />
   {/if}
 </main>
+
+<!-- Real-permission effects (see src/lib/data/permissions.js) — during the experience only.
+     They are also switched off (not just hidden) when the receipt appears. -->
+{#if session.stage === 'experience'}
+  <LivePanels />
+  {#if media.notifications}<NotificationBell />{/if}
+  {#if media.cursor}<CursorTrail />{/if}
+{/if}
 
 <style>
   .app {

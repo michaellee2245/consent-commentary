@@ -5,7 +5,7 @@
 <!-- Placeholder entry screen. Also gives us a user gesture before anything moves. -->
 <section class="intro">
   <h1>Placeholder title</h1>
-  <p>All permissions requested here are fictional. Nothing is collected from your device.</p>
+  <p>Some of these requests are real. Nothing is recorded, stored or sent anywhere.</p>
   <button onclick={start}>Begin</button>
 </section>
 

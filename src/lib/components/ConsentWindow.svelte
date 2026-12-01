@@ -53,8 +53,8 @@
 <style>
   .window {
     /* Overall window size relative to Figma "Group 60" (577px wide at 1440). */
-    --win-size: 0.65;
-    /* → 375px wide at 1440, scaling with the viewport. */
+    --win-size: 0.585;
+    /* → 338px wide at 1440, scaling with the viewport. */
     --w: min(max(300px, calc(40.07vw * var(--win-size))), calc(100vw - 2 * var(--gutter)));
     /* One Figma pixel at the current window size. Everything inside uses it. */
     --u: calc(var(--w) / 577);

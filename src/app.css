@@ -18,6 +18,9 @@
   --measure: 38rem;
   --gutter: 16px;
 
+  /* width of the live camera / microphone / location panels */
+  --dock-width: min(clamp(200px, 22vw, 360px), calc(50vw - 1.5 * var(--gutter)));
+
 }
 
 @media (min-width: 768px) {

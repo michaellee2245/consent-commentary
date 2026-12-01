@@ -3,6 +3,8 @@
 import requests from '../data/requests.json'
 import { intensityAt } from '../engine/intensity.js'
 import { pickRequest, pickTone, pickColors } from '../engine/selection.js'
+import { BROWSER_PERMISSIONS } from '../data/permissions.js'
+import { requestMedia, stopMedia } from './media.svelte.js'
 
 export const session = $state({
   stage: 'intro', // 'intro' | 'experience' | 'receipt'
@@ -62,7 +64,8 @@ function record(win, response) {
 }
 
 /**
- * ACCEPT      closes this window and is counted on the receipt.
+ * ACCEPT      closes this window and is counted on the receipt. For the requests
+ *             in data/permissions.js it also asks the browser for the real thing.
  * ACCEPT ALL  ends the experience: straight to the receipt, which then lists
  *             every request in the library (see Receipt.svelte).
  * DECLINE     ends the experience: straight back to the intro screen.
@@ -78,8 +81,16 @@ export function respond(winUid, response) {
   } else if (response === 'decline') {
     reset()
   } else {
+    // Called synchronously from the click, so the browser sees a user gesture.
+    const permission = BROWSER_PERMISSIONS[win.request.id]
+    if (permission) requestMedia(permission)
     session.windows = session.windows.filter((w) => w.uid !== winUid)
   }
+}
+
+/** WITHDRAW: go to the receipt (which turns camera, microphone etc. off). */
+export function withdraw() {
+  finish()
 }
 
 export function focusWindow(winUid) {
@@ -87,13 +98,17 @@ export function focusWindow(winUid) {
   if (win) win.z = ++z
 }
 
+/** To the receipt (WITHDRAW, ACCEPT ALL, end of text). Nothing live continues there. */
 export function finish() {
+  stopMedia()
   session.endedAt = Date.now()
   session.windows = []
   session.stage = 'receipt'
 }
 
+/** Back to the intro (DECLINE, RESTART). Also turns off camera/microphone. */
 export function reset() {
+  stopMedia()
   session.stage = 'intro'
   session.progress = 0
   session.windows = []
