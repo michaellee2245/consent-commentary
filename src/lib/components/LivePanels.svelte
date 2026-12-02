@@ -4,6 +4,7 @@
   import FloatingPanel from './FloatingPanel.svelte'
   import Waveform from './Waveform.svelte'
   import SearchHistory from './SearchHistory.svelte'
+  import ViewingTimer from './ViewingTimer.svelte'
 
   // Camera / microphone / location / search-history panels for accepted requests. Each appears at a
   // random spot, can be dragged, and closes with ✕ (which also switches that device off;
@@ -44,7 +45,8 @@
   const coord = (v, pos, neg) => `${Math.abs(v).toFixed(5)}° ${v >= 0 ? pos : neg}`
 </script>
 
-<!-- Panel sizes relative to the microphone panel: camera 2×, search history 1.5×, location 1.25×. -->
+<!-- Panel sizes relative to the microphone panel: camera 2×, search history 1.5×, location 1.25×;
+     the viewing-duration timer is a fixed 200px square. -->
 {#if media.camera}
   <FloatingPanel title="CAMERA" live size={2} onclose={() => closeMedia('camera')}>
     <div class="body video">
@@ -78,6 +80,12 @@
 {#if media.history}
   <FloatingPanel title="SEARCH HISTORY" size={1.5} onclose={() => closeMedia('history')}>
     <SearchHistory />
+  </FloatingPanel>
+{/if}
+
+{#if media.timer}
+  <FloatingPanel title="VIEWING DURATION" width="200px" onclose={() => closeMedia('timer')}>
+    <ViewingTimer />
   </FloatingPanel>
 {/if}
 

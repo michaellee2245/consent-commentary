@@ -9,6 +9,7 @@ export const media = $state({
   cursor: false, // cursor trail on
   notifications: false, // bell + badge on
   history: false, // blurred search-history panel on
+  timer: false, // viewing-duration timer panel on
 })
 
 let audioCtx = null
@@ -29,6 +30,7 @@ export function requestMedia(kind) {
   if (kind === 'cursor') media.cursor = true
   if (kind === 'notifications') return requestNotifications()
   if (kind === 'history') media.history = true
+  if (kind === 'timer') media.timer = true
 }
 
 async function requestCamera() {
@@ -114,6 +116,8 @@ export function closeMedia(kind) {
     media.location = null
   } else if (kind === 'history') {
     media.history = false
+  } else if (kind === 'timer') {
+    media.timer = false
   }
 }
 
@@ -129,6 +133,7 @@ export function stopMedia() {
   media.cursor = false
   media.notifications = false
   media.history = false
+  media.timer = false
   audioCtx?.close()
   audioCtx = null
 }
