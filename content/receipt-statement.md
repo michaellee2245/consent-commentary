@@ -1,1 +1,1 @@
-This work is an project exploring consent fatigue and the devaluing and numbness of meaning of this word through the digital spaces we navigate today.
+Through an accumulation of increasingly intrusive consent requests, this project examines the erosion of autonomy within digital spaces and what we are willing to surrender in exchange for access to information.

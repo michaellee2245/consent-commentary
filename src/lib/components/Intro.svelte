@@ -5,7 +5,7 @@
 
 <!-- Placeholder entry screen. Also gives us a user gesture before anything moves. -->
 <section class="intro">
-  <p>Some of these requests are real. Nothing is recorded, stored or sent anywhere.</p>
+  <p>Access to the following information requires your cooperation. We encourage you to continue.</p>
 </section>
 
 <!-- Same style and position as WITHDRAW (see .top-button in app.css). -->
