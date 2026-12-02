@@ -105,6 +105,12 @@
   .panel.dragging {
     cursor: grabbing;
   }
+  /* Phones: never wider than the screen */
+  @media (max-width: 767px) {
+    .panel {
+      max-width: 100%;
+    }
+  }
 
   /* Same grey title bar as the consent pop-ups: identical height, type size and
      circle size (all from --win-u, one Figma pixel at the pop-up's size). */

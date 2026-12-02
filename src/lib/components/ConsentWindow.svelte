@@ -112,7 +112,15 @@
     cursor: grabbing;
   }
 
-  /* Phones: windows span the screen width (minus gutters). */
+  /* Phones: never wider than the screen. The escalation scale-up (up to 1.35×)
+     is dropped here, since a transform would push a full-width window past the
+     edges regardless of max-width. */
+  @media (max-width: 767px) {
+    .window {
+      max-width: 100%;
+      transform: translate(calc(var(--x) * -100%), calc(var(--y) * -100%));
+    }
+  }
 
   /* ── Title bar: 49px, grey, circled arrows at each end, mono header ── */
   .titlebar {
