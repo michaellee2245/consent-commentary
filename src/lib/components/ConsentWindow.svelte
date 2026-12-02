@@ -52,11 +52,8 @@
 
 <style>
   .window {
-    /* Overall window size relative to Figma "Group 60" (577px wide at 1440). */
-    --win-size: 0.5;
-    /* → 289px wide at 1440, scaling with the viewport. */
-    /* 240px minimum keeps the buttons legible (~10px labels) on smaller screens */
-    --w: min(max(240px, calc(40.07vw * var(--win-size))), calc(100vw - 2 * var(--gutter)));
+    /* Size comes from --win-size / --win-w in app.css (shared with the live panels). */
+    --w: var(--win-w);
     /* One Figma pixel at the current window size. Everything inside uses it. */
     --u: calc(var(--w) / 577);
     --stroke: calc(2.958 * var(--u));
@@ -72,11 +69,6 @@
   }
 
   /* Phones: windows span the screen width (minus gutters). */
-  @media (max-width: 767px) {
-    .window {
-      --w: calc(100vw - 2 * var(--gutter));
-    }
-  }
 
   /* ── Title bar: 49px, grey, circled arrows at each end, mono header ── */
   .titlebar {

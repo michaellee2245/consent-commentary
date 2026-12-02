@@ -11,14 +11,16 @@ const SLOWEST = 8000
 const FASTEST = 1500
 // Reading progress at which the fastest rate is reached (then held to the end).
 const RAMP_END = 0.5
-// Shape of the ramp: 1 = even, higher = slower start then steeper.
-const RAMP_CURVE = 1.5
+// Shape of the ramp: smoothstep — gentle at the start, quickest change through
+// the middle, easing into the fastest rate. (Was ramp ** 1.5, which left the
+// middle of the reading too sparse.)
+const smoothstep = (r) => r * r * (3 - 2 * r)
 
 // maxLevel = number of escalation levels in the data (one per Category)
 export function intensityAt(progress, maxLevel = 1) {
   const t = clamp(progress)
   const ramp = clamp(t / RAMP_END)
-  const e = ramp ** RAMP_CURVE
+  const e = smoothstep(ramp)
 
   return {
     progress: t,

@@ -46,7 +46,7 @@
 </script>
 
 <!-- Panel sizes relative to the microphone panel: camera 2×, search history 1.5×, location 1.25×;
-     the viewing-duration timer is a fixed 200px square. -->
+     the viewing-duration timer is a 200px square with a 250px minimum (so 250px in practice). -->
 {#if media.camera}
   <FloatingPanel title="CAMERA" live size={2} onclose={() => closeMedia('camera')}>
     <div class="body video">
@@ -84,7 +84,7 @@
 {/if}
 
 {#if media.timer}
-  <FloatingPanel title="VIEWING DURATION" width="200px" onclose={() => closeMedia('timer')}>
+  <FloatingPanel title="VIEWING DURATION" width="200px" minWidth="250px" onclose={() => closeMedia('timer')}>
     <ViewingTimer />
   </FloatingPanel>
 {/if}

@@ -34,7 +34,7 @@
   }
   span {
     font: var(--text-display);
-    font-size: 54px; /* fits "00:00" inside the 200px panel */
+    font-size: 54px; /* fits "00:00" inside the panel (250px minimum) */
     font-variant-numeric: tabular-nums;
     line-height: 1;
   }

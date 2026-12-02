@@ -24,11 +24,26 @@
   /* width of the live camera / microphone / location panels */
   --dock-width: min(clamp(200px, 22vw, 360px), calc(50vw - 1.5 * var(--gutter)));
 
+  /* Consent pop-up size, shared so the live panels' title bars match it.
+     --win-size: overall size relative to Figma "Group 60" (577px wide at 1440)
+     → 289px wide at 1440, scaling with the viewport; 240px minimum keeps the
+     buttons legible (~10px labels) on smaller screens. */
+  --win-size: 0.5;
+  --win-w: min(max(240px, calc(40.07vw * var(--win-size))), calc(100vw - 2 * var(--gutter)));
+  /* one Figma pixel at the current pop-up size */
+  --win-u: calc(var(--win-w) / 577);
 }
 
 @media (min-width: 768px) {
   :root {
     --gutter: 32px;
+  }
+}
+
+/* Phones: consent pop-ups span the screen width (minus gutters). */
+@media (max-width: 767px) {
+  :root {
+    --win-w: calc(100vw - 2 * var(--gutter));
   }
 }
 

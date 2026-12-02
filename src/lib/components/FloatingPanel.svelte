@@ -8,9 +8,10 @@
    * random spot, like a consent pop-up, and can be dragged anywhere — e.g. into a corner.
    * `onclose` adds a ✕ to the title bar; `live` adds the blinking red dot (camera, microphone).
    * `size` multiplies the panel width (and, via --panel-scale, its contents' type);
-   * `width` sets a fixed width instead (e.g. '200px').
+   * `width` sets a fixed width instead (e.g. '200px'); `minWidth` sets a minimum.
    */
-  let { title, live = false, size = 1, width = undefined, onclose = undefined, children } = $props()
+  let { title, live = false, size = 1, width = undefined, minWidth = undefined, onclose = undefined, children } =
+    $props()
 
   let el
   let x = $state(0)
@@ -70,6 +71,7 @@
   style:z-index={z}
   style:--panel-scale={size}
   style:width={width}
+  style:min-width={minWidth}
   style:visibility={placed ? 'visible' : 'hidden'}
   onpointerdown={down}
   onpointermove={move}
@@ -104,27 +106,35 @@
     cursor: grabbing;
   }
 
-  /* Same grey title bar as the consent windows */
+  /* Same grey title bar as the consent pop-ups: identical height, type size and
+     circle size (all from --win-u, one Figma pixel at the pop-up's size). */
   .titlebar {
+    --stroke: calc(2.958 * var(--win-u));
     display: flex;
     align-items: center;
     gap: 0.6em;
-    padding: 0.45em 0.8em;
-    font: 500 clamp(10px, 0.9vw, 13px) / normal var(--font-mono);
+    /* the pop-ups' bar height + 4px padding top and bottom */
+    height: calc(49 * var(--win-u) + 8px);
+    padding: 4px 0 4px 0.8em;
+    /* 4px larger than the pop-ups' title text; bar height still matches them */
+    font: 500 calc(25 * var(--win-u) + 4px) / normal var(--font-mono);
     color: #000;
     background: #dbdbdb;
+    white-space: nowrap;
   }
 
   /* ✕: circled, like the title-bar circles on the consent windows */
   .close {
     display: grid;
     place-items: center;
-    width: 1.7em;
-    height: 1.7em;
-    margin: -0.25em -0.35em -0.25em auto; /* right-aligned without growing the bar */
+    flex: none;
+    width: calc(48.56 * var(--win-u)); /* same circle as the pop-ups' title bar */
+    height: calc(48.56 * var(--win-u));
+    margin-left: auto; /* right edge, like the pop-ups' right-hand circle */
     padding: 0;
-    border: 1.5px solid #000;
+    border: var(--stroke) solid #000;
     border-radius: 50%;
+    font-size: inherit;
     color: #000;
     background: transparent;
     cursor: pointer;
