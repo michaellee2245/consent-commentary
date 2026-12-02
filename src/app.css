@@ -58,6 +58,23 @@ button {
   cursor: pointer;
 }
 
+/* Top-centre pill button: START READING (intro) and WITHDRAW (experience).
+   Figma "Consent Site 18": centred at y 40; ~40% smaller than Figma's 25px
+   to match the buttons on the consent windows. */
+.top-button {
+  position: absolute;
+  top: max(12px, 2.778vw); /* 40px @ 1440 */
+  left: 50%;
+  z-index: 1000000; /* above all consent windows */
+  transform: translateX(-50%);
+  font-size: clamp(12px, 1.042vw, 15px); /* 15px @ 1440 */
+  color: #000;
+}
+.top-button .pill-button {
+  --pill-pad: 0.82em;
+  --pill-fill: #fff;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

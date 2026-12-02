@@ -13,7 +13,7 @@
    * glyph: a typed character for the circle instead (e.g. "?" or "+")
    * as:    'button' (default) or 'div' for a non-clickable label that looks the same
    */
-  let { label, icon, glyph, as = 'button', onclick, ...rest } = $props()
+  let { label, icon = undefined, glyph = undefined, as = 'button', onclick = undefined, ...rest } = $props()
 </script>
 
 <svelte:element

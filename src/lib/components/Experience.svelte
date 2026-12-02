@@ -27,8 +27,8 @@
   />
   <PopupLayer />
   <!-- Withdrawing turns off camera/microphone and shows the receipt. -->
-  <div class="withdraw">
-    <PillButton label="WITHDRAW" icon="x-tall" onclick={withdraw} style="--pill-pad: 0.82em; --pill-fill: #fff" />
+  <div class="top-button">
+    <PillButton label="WITHDRAW" icon="x-tall" onclick={withdraw} />
   </div>
 </div>
 
@@ -36,17 +36,5 @@
   .experience {
     position: relative;
     height: 100%;
-  }
-
-  /* Figma "Consent Site 18": centered at y 40, above all windows.
-     Sized ~40% smaller than Figma to match the buttons on the consent windows. */
-  .withdraw {
-    position: absolute;
-    top: max(12px, 2.778vw); /* 40px @ 1440 */
-    left: 50%;
-    z-index: 1000000;
-    transform: translateX(-50%);
-    font-size: clamp(12px, 1.042vw, 15px); /* 15px @ 1440 (Figma: 25px) */
-    color: #000;
   }
 </style>
