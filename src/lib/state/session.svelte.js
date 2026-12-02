@@ -2,7 +2,7 @@
 
 import requests from '../data/requests.json'
 import { intensityAt } from '../engine/intensity.js'
-import { pickRequest, pickTone, pickColors } from '../engine/selection.js'
+import { pickRequest, pickTone, pickColors, versionKey, countVersions } from '../engine/selection.js'
 import { BROWSER_PERMISSIONS } from '../data/permissions.js'
 import { requestMedia, stopMedia } from './media.svelte.js'
 
@@ -12,16 +12,38 @@ export const session = $state({
   windows: [], // currently open consent windows
   decisions: [], // every response, in order — becomes the receipt
   acceptedAll: false, // true once ACCEPT ALL is pressed — receipt lists everything
+  pass: 0, // how many times the text has looped back to the start
+  shownCount: 0, // request × voice versions shown so far (of TOTAL_VERSIONS)
   startedAt: null,
   endedAt: null,
 })
 
 const MAX_LEVEL = Math.max(...requests.map((r) => r.level))
+/** 60 requests × 8 voices = 480. The text loops until every one has been shown. */
+export const TOTAL_VERSIONS = countVersions(requests)
+const shown = new Set() // versionKey(requestId, toneId)
 
 let uid = 0
 let z = 10
 
-export const intensity = () => intensityAt(session.progress, MAX_LEVEL)
+// After the first pass the pacing stays at full intensity (every category
+// unlocked, fastest rate) instead of starting slowly again with each loop.
+export const intensity = () => intensityAt(session.pass > 0 ? 1 : session.progress, MAX_LEVEL)
+
+export const allVersionsShown = () => session.shownCount >= TOTAL_VERSIONS
+
+/**
+ * End of the scroll text: start over unless every version has been shown, in
+ * which case the experience ends (receipt). Returns true to loop.
+ */
+export function reachedEnd() {
+  if (allVersionsShown()) {
+    finish()
+    return false
+  }
+  session.pass++
+  return true
+}
 
 export function start() {
   reset()
@@ -31,9 +53,11 @@ export function start() {
 
 export function openWindow(i = intensity()) {
   const openIds = new Set(session.windows.map((w) => w.request.id))
-  const request = pickRequest(requests, i.level, openIds)
+  const request = pickRequest(requests, i.level, openIds, shown)
   if (!request) return
-  const tone = pickTone(request)
+  const tone = pickTone(request, shown)
+  shown.add(versionKey(request.id, tone))
+  session.shownCount = shown.size
   session.windows.push({
     uid: ++uid,
     request,
@@ -114,6 +138,9 @@ export function reset() {
   session.windows = []
   session.decisions = []
   session.acceptedAll = false
+  session.pass = 0
+  session.shownCount = 0
+  shown.clear()
   session.startedAt = null
   session.endedAt = null
 }

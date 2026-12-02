@@ -114,8 +114,9 @@
     font-variation-settings: var(--win-font-variation, normal);
     text-transform: var(--win-text-transform, none);
     line-height: var(--win-line-height, normal);
-    hyphens: none;
-    /* Words wrap whole; only a single word wider than the window breaks (no hyphen). */
+    hyphens: auto;
+    /* only split words of 8+ letters, keeping 3+ on each side — never e.g. "ac-cess" */
+    hyphenate-limit-chars: 8 3 3;
     overflow-wrap: break-word;
   }
 

@@ -5,7 +5,8 @@
   // duration: seconds for the auto-scroll to travel the whole text, on any
   // screen size. This is the main control for how long the piece lasts.
   // blurred: true while any consent window is open.
-  let { onprogress, onend, blurred = false, duration = 240 } = $props()
+  // 209 s = 15% faster than the previous 240 s.
+  let { onprogress, onend, blurred = false, duration = 209 } = $props()
 
   const paragraphs = raw
     .split(/\n\s*\n/)
