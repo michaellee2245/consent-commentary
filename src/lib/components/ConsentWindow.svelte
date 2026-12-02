@@ -10,6 +10,39 @@
   const HEADER = 'MUST APPROVE TO VIEW CONTENT'
 
   const text = $derived(win.request.copy[win.tone])
+
+  // ── Dragging: grab anywhere except the buttons ──
+  // Position is win.x / win.y (0–1 across the free space inside the gutters),
+  // so a drag converts pixels to that fraction and clamps it — the window can
+  // be pulled anywhere but never off-screen.
+  let el
+  let drag = $state(null)
+
+  function down(e) {
+    focusWindow(win.uid)
+    if (e.target.closest('button')) return
+    const layer = el.parentElement
+    const g = parseFloat(getComputedStyle(el).getPropertyValue('--gutter')) || 16
+    drag = {
+      startX: e.clientX,
+      startY: e.clientY,
+      x: win.x,
+      y: win.y,
+      // free travel in px (layout size, ignoring the scale transform)
+      spanX: layer.clientWidth - 2 * g - el.offsetWidth,
+      spanY: layer.clientHeight - 2 * g - el.offsetHeight,
+    }
+    el.setPointerCapture(e.pointerId)
+  }
+  function move(e) {
+    if (!drag) return
+    const clamp = (v) => Math.min(1, Math.max(0, v))
+    if (drag.spanX > 0) win.x = clamp(drag.x + (e.clientX - drag.startX) / drag.spanX)
+    if (drag.spanY > 0) win.y = clamp(drag.y + (e.clientY - drag.startY) / drag.spanY)
+  }
+  function up() {
+    drag = null
+  }
 </script>
 
 <!--
@@ -19,7 +52,9 @@
   black/white text color are chosen per window (see engine/selection.js).
 -->
 <div
+  bind:this={el}
   class="window"
+  class:dragging={!!drag}
   data-tone={win.tone}
   role="dialog"
   tabindex="-1"
@@ -30,7 +65,10 @@
   style:--win-fg={win.fg}
   style:--scale={win.scale}
   style:z-index={win.z}
-  onpointerdown={() => focusWindow(win.uid)}
+  onpointerdown={down}
+  onpointermove={move}
+  onpointerup={up}
+  onpointercancel={up}
   transition:scale={{ duration: 120, start: 0.9 }}
 >
   <header class="titlebar">
@@ -66,6 +104,12 @@
     transform: translate(calc(var(--x) * -100%), calc(var(--y) * -100%)) scale(var(--scale, 1));
     pointer-events: auto;
     color: var(--win-fg);
+    cursor: grab;
+    touch-action: none; /* a finger drags the window instead of scrolling */
+    user-select: none;
+  }
+  .window.dragging {
+    cursor: grabbing;
   }
 
   /* Phones: windows span the screen width (minus gutters). */
