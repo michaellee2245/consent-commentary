@@ -1,5 +1,5 @@
 <script>
-  import { session, reset } from '../state/session.svelte.js'
+  import { session, start } from '../state/session.svelte.js'
   import PillButton from './PillButton.svelte'
   import statement from '../../../content/receipt-statement.md?raw'
   import requests from '../data/requests.json'
@@ -35,7 +35,8 @@
     <header class="head bar no-print">
       <PillButton as="div" label="RECEIPT" glyph="+" />
       <PillButton label="PRINT" icon="download" onclick={() => window.print()} />
-      <PillButton label="RESTART" icon="restart" onclick={reset} />
+      <!-- straight back into the scrolling text (skips the intro) -->
+      <PillButton label="RESTART" icon="restart" onclick={start} />
     </header>
 
     <h2 class="print-title">RECEIPT</h2>
