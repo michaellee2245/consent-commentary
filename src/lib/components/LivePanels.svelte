@@ -1,12 +1,13 @@
 <script>
-  import { media } from '../state/media.svelte.js'
+  import { media, closeMedia } from '../state/media.svelte.js'
   import { nearestCity } from '../nearest-city.js'
   import FloatingPanel from './FloatingPanel.svelte'
   import Waveform from './Waveform.svelte'
   import SearchHistory from './SearchHistory.svelte'
 
   // Camera / microphone / location / search-history panels for accepted requests. Each appears at a
-  // random spot and can be dragged. Nothing is recorded — only shown back on screen.
+  // random spot, can be dragged, and closes with ✕ (which also switches that device off;
+  // accepting a matching request again reopens it). Nothing is recorded — only shown back on screen.
 
   // Svelte action: attach a MediaStream to a <video>.
   function srcObject(node, stream) {
@@ -44,7 +45,7 @@
 </script>
 
 {#if media.camera}
-  <FloatingPanel title="CAMERA">
+  <FloatingPanel title="CAMERA" onclose={() => closeMedia('camera')}>
     <div class="body video">
       <video use:srcObject={media.camera} autoplay muted playsinline></video>
     </div>
@@ -52,13 +53,13 @@
 {/if}
 
 {#if media.mic}
-  <FloatingPanel title="MICROPHONE">
+  <FloatingPanel title="MICROPHONE" onclose={() => closeMedia('microphone')}>
     <div class="body wave"><Waveform stream={media.mic} /></div>
   </FloatingPanel>
 {/if}
 
 {#if media.location}
-  <FloatingPanel title="LOCATION">
+  <FloatingPanel title="LOCATION" onclose={() => closeMedia('location')}>
     <div class="body location">
       <p class="city">{place?.city ?? 'Locating…'}</p>
       {#if place}
@@ -74,7 +75,7 @@
 {/if}
 
 {#if media.history}
-  <FloatingPanel title="SEARCH HISTORY">
+  <FloatingPanel title="SEARCH HISTORY" onclose={() => closeMedia('history')}>
     <SearchHistory />
   </FloatingPanel>
 {/if}

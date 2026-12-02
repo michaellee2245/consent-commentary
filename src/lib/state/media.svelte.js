@@ -97,6 +97,26 @@ function clearGeo() {
   geoWatch = null
 }
 
+/**
+ * The ✕ on a single panel: close it AND switch that device off (never left running
+ * hidden). Accepting a matching request again later reopens it — the browser
+ * remembers the permission, so it won't ask twice.
+ */
+export function closeMedia(kind) {
+  if (kind === 'camera') {
+    stopStream(media.camera)
+    media.camera = null
+  } else if (kind === 'microphone') {
+    stopStream(media.mic)
+    media.mic = null
+  } else if (kind === 'location') {
+    clearGeo()
+    media.location = null
+  } else if (kind === 'history') {
+    media.history = false
+  }
+}
+
 /** Turn everything off and release the devices. */
 export function stopMedia() {
   generation++

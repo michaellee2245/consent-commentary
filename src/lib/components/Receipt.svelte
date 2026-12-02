@@ -87,7 +87,7 @@
   .statement {
     /* Figma: Signifier Light 75px at x 33, y 147 */
     margin: max(24px, 4.03vw) max(16px, 2.29vw) max(24px, 2.29vw);
-    font: var(--text-scroll);
+    font: var(--text-display);
   }
 
   /* ── Right: receipt. Header stays put; only the list below it scrolls ── */
