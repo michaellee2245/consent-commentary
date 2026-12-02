@@ -1,16 +1,19 @@
 /* Global tokens + reset. Tone-specific styling lives in styles/tones.css. */
 
 :root {
-  --font-body: Georgia, 'Times New Roman', serif;
-  /* scroll text: Signifier Light (see styles/fonts.css) */
-  --font-scroll: 'Signifier', Georgia, 'Times New Roman', serif;
+  /* All large text is Signifier Light (see styles/fonts.css). Other typefaces are
+     used only where designated: per-tone fonts in the consent pop-ups (tones.css)
+     and IBM Plex Mono for buttons and labels. */
+  --font-body: 'Signifier', Georgia, 'Times New Roman', serif;
+  --font-scroll: var(--font-body);
   --font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
   --font-ui: system-ui, -apple-system, 'Segoe UI', sans-serif;
 
-  --text-body: 400 clamp(1.05rem, 0.9rem + 0.8vw, 1.5rem) / 1.55 var(--font-body);
+  /* weight 300: Signifier Light is the only Signifier weight in public/fonts */
+  --text-body: 300 clamp(1.05rem, 0.9rem + 0.8vw, 1.5rem) / 1.55 var(--font-body);
   /* 75px on the 1440px Figma artboard, scaling with width */
   --text-scroll: 300 clamp(1.25rem, 5.208vw, 6rem) / normal var(--font-scroll);
-  --text-display: 400 clamp(2rem, 1.2rem + 4vw, 4.5rem) / 1.05 var(--font-body);
+  --text-display: 300 clamp(2rem, 1.2rem + 4vw, 4.5rem) / 1.05 var(--font-body);
 
   --color-bg: #ffffff;
   --color-fg: #000000;
