@@ -6,9 +6,10 @@
   /**
    * A live panel (camera / microphone / location / search history) that appears at a
    * random spot, like a consent pop-up, and can be dragged anywhere — e.g. into a corner.
-   * `onclose` adds a ✕ to the title bar.
+   * `onclose` adds a ✕ to the title bar; `live` adds the blinking red dot (camera, microphone).
+   * `size` multiplies the panel width (and, via --panel-scale, its contents' type).
    */
-  let { title, onclose = undefined, children } = $props()
+  let { title, live = false, size = 1, onclose = undefined, children } = $props()
 
   let el
   let x = $state(0)
@@ -66,6 +67,7 @@
   style:left="{x}px"
   style:top="{y}px"
   style:z-index={z}
+  style:--panel-scale={size}
   style:visibility={placed ? 'visible' : 'hidden'}
   onpointerdown={down}
   onpointermove={move}
@@ -74,7 +76,7 @@
   transition:scale={{ duration: 150, start: 0.9 }}
 >
   <header class="titlebar">
-    <span class="dot"></span>{title}
+    {#if live}<span class="dot"></span>{/if}{title}
     {#if onclose}
       <!-- stopPropagation: pressing ✕ must not start a drag -->
       <button
@@ -91,7 +93,7 @@
 <style>
   .panel {
     position: fixed;
-    width: var(--dock-width);
+    width: calc(var(--dock-width) * var(--panel-scale, 1));
     cursor: grab;
     touch-action: none; /* let a finger drag the panel instead of scrolling */
     user-select: none;

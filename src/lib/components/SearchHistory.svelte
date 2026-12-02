@@ -44,7 +44,7 @@
     border: 1px solid #dadce0;
     border-top: 0;
     box-shadow: 0 4px 14px rgb(0 0 0 / 0.18); /* dropdown edge on the white page */
-    font: 400 clamp(11px, 0.95vw, 14px) / 1.2 Arial, Helvetica, sans-serif;
+    font: 400 calc(clamp(11px, 0.95vw, 14px) * var(--panel-scale, 1)) / 1.2 Arial, Helvetica, sans-serif;
   }
   .blurred {
     filter: blur(0.42em); /* heavy enough that no word is legible */

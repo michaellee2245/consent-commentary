@@ -44,8 +44,9 @@
   const coord = (v, pos, neg) => `${Math.abs(v).toFixed(5)}° ${v >= 0 ? pos : neg}`
 </script>
 
+<!-- Panel sizes relative to the microphone panel: camera 2×, search history 1.5×, location 1.25×. -->
 {#if media.camera}
-  <FloatingPanel title="CAMERA" onclose={() => closeMedia('camera')}>
+  <FloatingPanel title="CAMERA" live size={2} onclose={() => closeMedia('camera')}>
     <div class="body video">
       <video use:srcObject={media.camera} autoplay muted playsinline></video>
     </div>
@@ -53,13 +54,13 @@
 {/if}
 
 {#if media.mic}
-  <FloatingPanel title="MICROPHONE" onclose={() => closeMedia('microphone')}>
+  <FloatingPanel title="MICROPHONE" live onclose={() => closeMedia('microphone')}>
     <div class="body wave"><Waveform stream={media.mic} /></div>
   </FloatingPanel>
 {/if}
 
 {#if media.location}
-  <FloatingPanel title="LOCATION" onclose={() => closeMedia('location')}>
+  <FloatingPanel title="LOCATION" size={1.25} onclose={() => closeMedia('location')}>
     <div class="body location">
       <p class="city">{place?.city ?? 'Locating…'}</p>
       {#if place}
@@ -75,7 +76,7 @@
 {/if}
 
 {#if media.history}
-  <FloatingPanel title="SEARCH HISTORY" onclose={() => closeMedia('history')}>
+  <FloatingPanel title="SEARCH HISTORY" size={1.5} onclose={() => closeMedia('history')}>
     <SearchHistory />
   </FloatingPanel>
 {/if}
@@ -104,7 +105,7 @@
   .location {
     padding: 0.9em 0.8em 1em;
     color: #fff;
-    font: 500 clamp(11px, 1vw, 15px) / 1.25 var(--font-mono);
+    font: 500 calc(clamp(11px, 1vw, 15px) * var(--panel-scale, 1)) / 1.25 var(--font-mono);
   }
   p {
     margin: 0;
