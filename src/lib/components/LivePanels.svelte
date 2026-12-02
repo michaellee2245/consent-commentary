@@ -3,8 +3,9 @@
   import { nearestCity } from '../nearest-city.js'
   import FloatingPanel from './FloatingPanel.svelte'
   import Waveform from './Waveform.svelte'
+  import SearchHistory from './SearchHistory.svelte'
 
-  // Camera / microphone / location panels for granted access. Each appears at a
+  // Camera / microphone / location / search-history panels for accepted requests. Each appears at a
   // random spot and can be dragged. Nothing is recorded — only shown back on screen.
 
   // Svelte action: attach a MediaStream to a <video>.
@@ -69,6 +70,12 @@
         <span class="acc">± {Math.round(media.location.accuracy)} m</span>
       </p>
     </div>
+  </FloatingPanel>
+{/if}
+
+{#if media.history}
+  <FloatingPanel title="SEARCH HISTORY">
+    <SearchHistory />
   </FloatingPanel>
 {/if}
 

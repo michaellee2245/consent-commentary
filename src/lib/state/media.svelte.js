@@ -8,6 +8,7 @@ export const media = $state({
   location: null, // { lat, lon, accuracy } while the location panel is showing
   cursor: false, // cursor trail on
   notifications: false, // bell + badge on
+  history: false, // blurred search-history panel on
 })
 
 let audioCtx = null
@@ -27,6 +28,7 @@ export function requestMedia(kind) {
   if (kind === 'location') return requestLocation()
   if (kind === 'cursor') media.cursor = true
   if (kind === 'notifications') return requestNotifications()
+  if (kind === 'history') media.history = true
 }
 
 async function requestCamera() {
@@ -106,6 +108,7 @@ export function stopMedia() {
   media.location = null
   media.cursor = false
   media.notifications = false
+  media.history = false
   audioCtx?.close()
   audioCtx = null
 }

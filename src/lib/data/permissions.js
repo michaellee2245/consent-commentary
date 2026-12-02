@@ -7,6 +7,7 @@
 //   location       → browser location prompt; nearest city + coordinates panel (random spot, draggable)
 //   cursor         → (no browser permission exists) a fading dashed trail follows the cursor
 //   notifications  → browser notification prompt; bell + accepted-count badge, top-right
+//   history        → (websites can never see real history) a blurred search-history panel
 //
 // Nothing is recorded, stored or sent. All of it stops when the experience ends
 // (DECLINE, WITHDRAW, ACCEPT ALL or the end of the text) and never shows on the receipt.
@@ -15,6 +16,7 @@ export const BROWSER_PERMISSIONS = {
   '02': 'notifications', // Notifications
   '21': 'location', // Exact location
   '22': 'location', // Location history
+  '23-24': 'history', // Search and browsing history
   '26': 'cursor', // Cursor movements
   '31': 'camera', // Camera access
   '32': 'microphone', // Microphone access
