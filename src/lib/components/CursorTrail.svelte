@@ -2,25 +2,33 @@
   import { onMount } from 'svelte'
 
   /**
-   * A dashed line following the cursor (or a dragging finger) from the moment
-   * "Cursor movements" is accepted. Each part of the line stays for HOLD ms, then
-   * fades out over FADE ms, so it never builds up over the content.
-   * Points live only in memory for those few seconds.
+   * A solid line following the cursor (or a dragging finger) from the moment
+   * "Cursor movements" is accepted. It is drawn in white with
+   * mix-blend-mode: difference, so it inverts whatever is underneath and stays
+   * visible on any colour.
+   *
+   * Corners are sharp (mitred). Each segment is filled as its own quad whose ends
+   * are cut along the shared mitre line, so neighbouring segments meet exactly —
+   * no gaps, no overlaps — and each one can still have its own opacity.
+   *
+   * Each part stays for HOLD ms, then fades out over FADE ms.
+   * Points live only in memory for those couple of seconds.
    */
-  const HOLD = 2000
-  const FADE = 2000
-  const WIDTH = 3
-  const DASH = [10, 8]
+  const HOLD = 1000
+  const FADE = 1000
+  const WIDTH = 15
+  const MITER_LIMIT = 4 // very sharp turns are capped at 4× half the width
 
+  /** @type {HTMLCanvasElement} */
   let canvas
 
   onMount(() => {
-    const g = canvas.getContext('2d')
-    // { x, y, t, len } — len = distance travelled so far (keeps the dashes continuous);
+    const g = /** @type {CanvasRenderingContext2D} */ (canvas.getContext('2d'))
+    /** @typedef {{ x: number, y: number, t: number }} Point */
     // `null` marks a break (pointer left the page / new touch)
+    /** @type {(Point | null)[]} */
     let points = []
     let raf = null
-    let total = 0
 
     function resize() {
       const dpr = window.devicePixelRatio || 1
@@ -29,27 +37,65 @@
       g.setTransform(dpr, 0, 0, dpr, 0, 0)
     }
 
+    // unit normal of the segment a → b
+    /** @param {Point} a @param {Point} b */
+    const normal = (a, b) => {
+      const len = Math.hypot(b.x - a.x, b.y - a.y)
+      return { x: -(b.y - a.y) / len, y: (b.x - a.x) / len }
+    }
+
+    // offset from point i to the outer edge of the line, along the mitre
+    /** @param {number} i */
+    function miter(i) {
+      const p = points[i - 1]
+      const c = points[i]
+      const n = points[i + 1]
+      const n1 = p ? normal(p, c) : null
+      const n2 = n ? normal(c, n) : null
+      const h = WIDTH / 2
+      if (!n1 || !n2) {
+        const m = n1 || n2
+        if (!m) return { x: 0, y: 0 } // a lone point: nothing to draw yet
+        return { x: m.x * h, y: m.y * h }
+      }
+      let mx = n1.x + n2.x
+      let my = n1.y + n2.y
+      const ml = Math.hypot(mx, my)
+      if (ml < 1e-6) return { x: n1.x * h, y: n1.y * h } // full reversal
+      mx /= ml
+      my /= ml
+      const k = h / Math.max(1 / MITER_LIMIT, mx * n1.x + my * n1.y)
+      return { x: mx * k, y: my * k }
+    }
+
     function frame() {
       const now = performance.now()
       // forget anything fully faded
       while (points.length && (!points[0] || now - points[0].t > HOLD + FADE)) points.shift()
 
       g.clearRect(0, 0, innerWidth, innerHeight)
-      g.lineWidth = WIDTH
-      g.lineCap = 'butt'
-      g.setLineDash(DASH)
-      g.strokeStyle = '#fff' // with mix-blend-mode: difference → visible on any color
-      for (let i = 1; i < points.length; i++) {
-        const a = points[i - 1]
+      g.fillStyle = '#fff' // with mix-blend-mode: difference → inverts what's below
+      let ma = null
+      for (let i = 0; i < points.length; i++) {
         const b = points[i]
-        if (!a || !b) continue
-        const age = now - b.t
-        g.globalAlpha = age < HOLD ? 1 : Math.max(0, 1 - (age - HOLD) / FADE)
-        g.lineDashOffset = -a.len
-        g.beginPath()
-        g.moveTo(a.x, a.y)
-        g.lineTo(b.x, b.y)
-        g.stroke()
+        if (!b) {
+          ma = null
+          continue
+        }
+        const mb = miter(i)
+        const a = points[i - 1]
+        if (a && ma) {
+          const age = now - b.t
+          g.globalAlpha = age < HOLD ? 1 : Math.max(0, 1 - (age - HOLD) / FADE)
+          g.beginPath()
+          g.moveTo(a.x + ma.x, a.y + ma.y)
+          g.lineTo(b.x + mb.x, b.y + mb.y)
+          g.lineTo(b.x - mb.x, b.y - mb.y)
+          g.lineTo(a.x - ma.x, a.y - ma.y)
+          g.closePath()
+          g.fill()
+        }
+        ma = mb
       }
       g.globalAlpha = 1
 
@@ -58,11 +104,12 @@
 
     function move(e) {
       const prev = points[points.length - 1]
-      if (prev) total += Math.hypot(e.clientX - prev.x, e.clientY - prev.y)
-      points.push({ x: e.clientX, y: e.clientY, t: performance.now(), len: total })
+      // skip repeats: a zero-length segment has no direction
+      if (prev && Math.hypot(e.clientX - prev.x, e.clientY - prev.y) < 1) return
+      points.push({ x: e.clientX, y: e.clientY, t: performance.now() })
       raf ??= requestAnimationFrame(frame)
     }
-    const lift = () => points.length && points.push(null)
+    const lift = () => points.length && points[points.length - 1] && points.push(null)
 
     resize()
     addEventListener('pointermove', move, { passive: true })
