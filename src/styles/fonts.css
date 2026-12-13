@@ -1,6 +1,6 @@
 /*
   Self-hosted typefaces (files in public/fonts/).
-  Beth Ellen and Bitcount Single come from Google Fonts — see index.html.
+  Beth Ellen comes from Google Fonts — see index.html.
   Arial and Times New Roman are system fonts.
 */
 
@@ -23,8 +23,16 @@
 
 /* Playful / humorous */
 @font-face {
-  font-family: 'ABC Estragon';
-  src: url('/fonts/ABCEstragon-Regular-Trial.woff') format('woff');
+  font-family: 'TT Polihaus';
+  src: url('/fonts/TT_Polihaus_Trial_Crazy.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+/* Cooperative / collaborative */
+@font-face {
+  font-family: 'GYS Pixels';
+  src: url('/fonts/GYSPixels-Regular.otf') format('opentype');
   font-weight: 400;
   font-display: swap;
 }

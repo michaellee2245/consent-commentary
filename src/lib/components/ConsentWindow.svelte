@@ -43,6 +43,37 @@
   function up() {
     drag = null
   }
+
+  // ── Fit the type so no word is ever split across lines ──
+  // The size already scales with the window (--u). On top of that, if the
+  // longest word is still wider than the text box (long word, narrow phone,
+  // a wide face like GYS Pixels), shrink the type by exactly the amount needed.
+  // Words can't break (no hyphens, no overflow-wrap), so an over-long word
+  // shows up as scrollWidth > clientWidth.
+  function fitWords(node) {
+    let lastWidth = -1
+    const measure = () => {
+      node.style.setProperty('--fit', '1')
+      const over = node.scrollWidth / node.clientWidth
+      if (over > 1) node.style.setProperty('--fit', String(Math.floor((1 / over) * 0.98 * 1000) / 1000))
+    }
+    const ro = new ResizeObserver(([entry]) => {
+      const w = entry.contentRect.width
+      if (w === lastWidth) return // our own font change only alters the height
+      lastWidth = w
+      measure()
+    })
+    ro.observe(node)
+    // re-measure once the custom typeface has actually loaded
+    document.fonts?.ready.then(measure)
+    document.fonts?.addEventListener('loadingdone', measure)
+    return {
+      destroy() {
+        ro.disconnect()
+        document.fonts?.removeEventListener('loadingdone', measure)
+      },
+    }
+  }
 </script>
 
 <!--
@@ -78,7 +109,7 @@
   </header>
 
   <div class="body">
-    <p class="request">{text}</p>
+    <p class="request" use:fitWords>{text}</p>
 
     <footer class="actions">
       <PillButton label="ACCEPT" icon="check" onclick={() => respond(win.uid, 'accept')} />
@@ -159,17 +190,18 @@
   .request {
     margin: 0 calc(22 * var(--u)) calc(71 * var(--u));
     font-family: var(--win-font);
-    font-size: calc(82 * var(--u) * var(--win-text-scale, 1));
+    /* scales with the window; --fit (≤ 1) shrinks it so the longest word fits on one line */
+    font-size: clamp(10px, calc(82 * var(--u) * var(--win-text-scale, 1) * var(--fit, 1)), 200px);
     font-weight: var(--win-font-weight, 400);
     font-style: var(--win-font-style, normal);
     font-stretch: var(--win-font-stretch, 100%);
     font-variation-settings: var(--win-font-variation, normal);
     text-transform: var(--win-text-transform, none);
     line-height: var(--win-line-height, normal);
-    hyphens: auto;
-    /* only split words of 8+ letters, keeping 3+ on each side — never e.g. "ac-cess" */
-    hyphenate-limit-chars: 8 3 3;
-    overflow-wrap: break-word;
+    /* never split a word: break only between words (fitWords sizes the type to suit) */
+    hyphens: manual;
+    overflow-wrap: normal;
+    word-break: normal;
   }
 
   .actions {

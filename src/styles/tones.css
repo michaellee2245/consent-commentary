@@ -40,9 +40,9 @@
   --win-line-height: 1.125; /* 163.256 / 145.116 */
 }
 
-/* PLAYFUL / HUMOROUS — ABC Estragon */
+/* PLAYFUL / HUMOROUS — TT Polihaus */
 [data-tone='playful'] {
-  --win-font: 'ABC Estragon', 'Comic Sans MS', cursive;
+  --win-font: 'TT Polihaus', 'Comic Sans MS', cursive;
   --win-text-scale: 0.9896; /* 147.619 / 149.17 */
   --win-line-height: 1.0667; /* 157.46 / 147.619 */
 }
@@ -54,10 +54,10 @@
   --win-line-height: 1.1077; /* 140.278 / 126.64 */
 }
 
-/* COOPERATIVE / COLLECTIVE — Bitcount Single (Google Fonts) */
+/* COOPERATIVE / COLLECTIVE — GYS Pixels, uppercase */
 [data-tone='cooperative'] {
-  --win-font: 'Bitcount Single', ui-monospace, monospace;
-  --win-font-variation: 'CRSV' 0, 'ELSH' 0, 'ELXP' 0;
+  --win-font: 'GYS Pixels', ui-monospace, monospace;
+  --win-text-transform: uppercase;
   --win-text-scale: 0.9385; /* 140 / 149.17 */
   --win-line-height: 1.0714; /* 150 / 140 */
 }

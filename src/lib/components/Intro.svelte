@@ -5,7 +5,7 @@
 
 <!-- Placeholder entry screen. Also gives us a user gesture before anything moves. -->
 <section class="intro">
-  <p>Access to the following information requires your cooperation. We encourage you to continue.</p>
+  <p>The following information is of particular importance. We strongly encourage you to read it in its entirety.</p>
 </section>
 
 <!-- Same style and position as WITHDRAW (see .top-button in app.css). -->
