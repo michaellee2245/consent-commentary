@@ -7,7 +7,7 @@ import { BROWSER_PERMISSIONS } from '../data/permissions.js'
 import { requestMedia, stopMedia } from './media.svelte.js'
 
 export const session = $state({
-  stage: 'intro', // 'intro' | 'experience' | 'receipt'
+  stage: 'intro', // 'intro' | 'experience' | 'lost' | 'receipt'
   progress: 0,
   windows: [], // currently open consent windows
   decisions: [], // every response, in order — becomes the receipt
@@ -92,7 +92,8 @@ function record(win, response) {
  *             in data/permissions.js it also asks the browser for the real thing.
  * ACCEPT ALL  ends the experience: straight to the receipt, which then lists
  *             every request in the library (see Receipt.svelte).
- * DECLINE     ends the experience: straight back to the intro screen.
+ * DECLINE     ends the experience: a "connection lost" error page (ConnectionLost.svelte),
+ *             whose RELOAD goes back to the intro.
  */
 export function respond(winUid, response) {
   const win = session.windows.find((w) => w.uid === winUid)
@@ -103,13 +104,21 @@ export function respond(winUid, response) {
     session.acceptedAll = true
     finish()
   } else if (response === 'decline') {
-    reset()
+    loseAccess()
   } else {
     // Called synchronously from the click, so the browser sees a user gesture.
     const permission = BROWSER_PERMISSIONS[win.request.id]
     if (permission) requestMedia(permission)
     session.windows = session.windows.filter((w) => w.uid !== winUid)
   }
+}
+
+/** DECLINE: everything stops and the visitor is shown the "access lost" error page. */
+export function loseAccess() {
+  stopMedia()
+  session.endedAt = Date.now()
+  session.windows = []
+  session.stage = 'lost'
 }
 
 /** WITHDRAW: go to the receipt (which turns camera, microphone etc. off). */
@@ -130,7 +139,7 @@ export function finish() {
   session.stage = 'receipt'
 }
 
-/** Back to the intro (DECLINE, RESTART). Also turns off camera/microphone. */
+/** Back to the intro (RELOAD on the error page). Also turns off camera/microphone. */
 export function reset() {
   stopMedia()
   session.stage = 'intro'
