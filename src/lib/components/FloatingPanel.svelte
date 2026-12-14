@@ -1,7 +1,6 @@
 <script>
   import { onMount } from 'svelte'
   import { scale } from 'svelte/transition'
-  import Icon from './Icon.svelte'
 
   /**
    * A live panel (camera / microphone / location / search history) that appears at a
@@ -87,7 +86,7 @@
         class="close"
         aria-label="Close {title.toLowerCase()} and turn it off"
         onpointerdown={(e) => e.stopPropagation()}
-        onclick={onclose}><Icon name="x" /></button
+        onclick={onclose}>X</button
       >
     {/if}
   </header>
@@ -115,13 +114,12 @@
   /* Same grey title bar as the consent pop-ups: identical height, type size and
      circle size (all from --win-u, one Figma pixel at the pop-up's size). */
   .titlebar {
-    --stroke: calc(2.958 * var(--win-u));
     display: flex;
     align-items: center;
     gap: 0.6em;
     /* the pop-ups' bar height + 4px padding top and bottom */
     height: calc(49 * var(--win-u) + 8px);
-    padding: 4px 0 4px 0.8em;
+    padding: 4px 0 4px 0.8em; /* no right padding: the X button carries its own */
     /* 4px larger than the pop-ups' title text; bar height still matches them */
     font: 500 calc(25 * var(--win-u) + 4px) / normal var(--font-mono);
     color: #000;
@@ -129,29 +127,22 @@
     white-space: nowrap;
   }
 
-  /* ✕: circled, like the title-bar circles on the consent windows */
+  /* Close: a plain "X" in the title type, on the right edge — no circle */
   .close {
-    display: grid;
-    place-items: center;
     flex: none;
-    width: calc(48.56 * var(--win-u)); /* same circle as the pop-ups' title bar */
-    height: calc(48.56 * var(--win-u));
-    margin-left: auto; /* right edge, like the pop-ups' right-hand circle */
-    padding: 0;
-    border: var(--stroke) solid #000;
-    border-radius: 50%;
-    font-size: inherit;
+    height: 100%;
+    margin-left: auto;
+    padding: 0 0.8em; /* same inset as the title on the left */
+    border: 0;
+    font: inherit;
     color: #000;
     background: transparent;
     cursor: pointer;
-    transition:
-      background-color 200ms ease,
-      color 200ms ease;
+    transition: opacity 200ms ease;
   }
   @media (hover: hover) {
     .close:hover {
-      color: #dbdbdb;
-      background: #000;
+      opacity: 0.5;
     }
   }
   .close:focus-visible {

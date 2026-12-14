@@ -2,7 +2,6 @@
   import { scale } from 'svelte/transition'
   import { respond, focusWindow } from '../state/session.svelte.js'
   import PillButton from './PillButton.svelte'
-  import Icon from './Icon.svelte'
 
   let { win } = $props()
 
@@ -103,9 +102,9 @@
   transition:scale={{ duration: 120, start: 0.9 }}
 >
   <header class="titlebar">
-    <span class="circle"><Icon name="arrow-down" /></span>
+    <span class="mark" aria-hidden="true">!</span>
     <span class="header-text">{HEADER}</span>
-    <span class="circle"><Icon name="arrow-down" /></span>
+    <span class="mark" aria-hidden="true">!</span>
   </header>
 
   <div class="body">
@@ -153,7 +152,7 @@
     }
   }
 
-  /* ── Title bar: 49px, grey, circled arrows at each end, mono header ── */
+  /* ── Title bar: 49px, grey, "!" at each end, mono header ── */
   .titlebar {
     display: flex;
     align-items: center;
@@ -168,15 +167,11 @@
     background: #dbdbdb; /* always grey, per Figma */
     user-select: none;
   }
-  .circle {
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  /* "!" at each end, in the same type as the header, centred where the circles were */
+  .mark {
     flex: none;
     width: calc(48.56 * var(--u));
-    height: calc(48.56 * var(--u));
-    border: var(--stroke) solid currentColor;
-    border-radius: 50%;
+    text-align: center;
   }
   .header-text {
     white-space: nowrap;

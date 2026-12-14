@@ -21,8 +21,10 @@ export async function nearestCity(lat, lon) {
   }
   if (!best) return null
   const [name, cc, region] = best
-  let country = cc
-  try {
+  // a few countries read better by their short name (as in the design: "USA")
+  const SHORT = { US: 'USA', GB: 'UK', AE: 'UAE' }
+  let country = SHORT[cc] ?? cc
+  if (!SHORT[cc]) try {
     country = new Intl.DisplayNames(['en'], { type: 'region' }).of(cc) ?? cc
   } catch {}
   return { city: name, region: data.regions[region] ?? '', country }

@@ -41,8 +41,10 @@
     })
   })
 
-  // 41.82404° N  71.41283° W
-  const coord = (v, pos, neg) => `${Math.abs(v).toFixed(5)}° ${v >= 0 ? pos : neg}`
+  // 41.82194 N / 71.42151 W
+  const coord = (v, pos, neg) => `${Math.abs(v).toFixed(5)} ${v >= 0 ? pos : neg}`
+  // Providence, / Rhode Island, / USA — one per line (region left out if the city has none)
+  const placeLines = (p) => [p.city, p.region, p.country].filter(Boolean)
 </script>
 
 <!-- Panel sizes relative to the microphone panel: camera 2×, search history 1.5×, location 1.25×;
@@ -64,15 +66,19 @@
 {#if media.location}
   <FloatingPanel title="LOCATION" size={1.25} onclose={() => closeMedia('location')}>
     <div class="body location">
-      <p class="city">{place?.city ?? 'Locating…'}</p>
-      {#if place}
-        <p class="where">{[place.region, place.country].filter(Boolean).join(', ')}</p>
-      {/if}
-      <p class="coords">
-        <span>{coord(media.location.lat, 'N', 'S')}</span>
-        <span>{coord(media.location.lon, 'E', 'W')}</span>
-        <span class="acc">± {Math.round(media.location.accuracy)} m</span>
-      </p>
+      <div class="loc-text">
+        <p class="place">
+          {#if place}
+            {#each placeLines(place) as line, i}<span>{line}{i < placeLines(place).length - 1 ? ',' : ''}</span>{/each}
+          {:else}
+            <span>Locating…</span>
+          {/if}
+        </p>
+        <p class="coords">
+          <span>{coord(media.location.lat, 'N', 'S')}</span>
+          <span>{coord(media.location.lon, 'E', 'W')}</span>
+        </p>
+      </div>
     </div>
   </FloatingPanel>
 {/if}
@@ -110,30 +116,28 @@
     aspect-ratio: 16 / 5;
   }
 
+  /* Location: large white Arial on black, place above, coordinates below a gap.
+     Type is sized from the panel's width (cqw), so it scales with the panel. */
   .location {
-    padding: 0.9em 0.8em 1em;
+    container-type: inline-size;
     color: #fff;
-    font: 500 calc(clamp(11px, 1vw, 15px) * var(--panel-scale, 1)) / 1.25 var(--font-mono);
+  }
+  .loc-text {
+    padding: 4.5cqw 4cqw 5cqw;
+    font: 400 7.6cqw / 1.25 Arial, Helvetica, sans-serif;
   }
   p {
     margin: 0;
   }
-  .city {
-    font-size: 2em;
-    line-height: 1.05;
-    text-transform: uppercase;
-    overflow-wrap: break-word;
-  }
-  .where {
-    margin-top: 0.3em;
-    text-transform: uppercase;
-  }
+  .place,
   .coords {
     display: grid;
-    gap: 0.15em;
-    margin-top: 0.9em;
   }
-  .acc {
-    opacity: 0.6;
+  .place {
+    overflow-wrap: break-word;
+  }
+  .coords {
+    margin-top: 2.6em;
+    font-variant-numeric: tabular-nums;
   }
 </style>
