@@ -9,6 +9,8 @@
 //   notifications  → browser notification prompt; bell + accepted-count badge, top-right
 //   history        → (websites can never see real history) a blurred search-history panel
 //   timer          → (no browser permission) a 1:1 panel counting time on the page
+//   screen         → (simulated, nothing is captured) green border around the page and a
+//                    bottom-centre notice with STOP SHARING, like a video call's screen share
 //   face           → browser camera prompt; a separate FACIAL ANALYSIS panel: live video with
 //                    face-tracking lines drawn over the face (MediaPipe, runs in the browser)
 //
@@ -20,6 +22,7 @@ export const BROWSER_PERMISSIONS = {
   '21': 'location', // Exact location
   '22': 'location', // Location history
   '23-24': 'history', // Search and browsing history
+  '25': 'screen', // Screen activity
   '26': 'cursor', // Cursor movements
   '28': 'timer', // Viewing duration
   '31': 'camera', // Camera access

@@ -7,6 +7,7 @@
   import LivePanels from './lib/components/LivePanels.svelte'
   import CursorTrail from './lib/components/CursorTrail.svelte'
   import NotificationBell from './lib/components/NotificationBell.svelte'
+  import ScreenShare from './lib/components/ScreenShare.svelte'
   import { media } from './lib/state/media.svelte.js'
 </script>
 
@@ -28,6 +29,7 @@
   <LivePanels />
   {#if media.notifications}<NotificationBell />{/if}
   {#if media.cursor}<CursorTrail />{/if}
+  {#if media.screen}<ScreenShare />{/if}
 {/if}
 
 <style>

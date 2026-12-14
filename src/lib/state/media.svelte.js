@@ -11,6 +11,7 @@ export const media = $state({
   notifications: false, // bell + badge on
   history: false, // blurred search-history panel on
   timer: false, // viewing-duration timer panel on
+  screen: false, // simulated screen sharing (green border + STOP SHARING notice)
 })
 
 let audioCtx = null
@@ -33,6 +34,7 @@ export function requestMedia(kind) {
   if (kind === 'notifications') return requestNotifications()
   if (kind === 'history') media.history = true
   if (kind === 'timer') media.timer = true
+  if (kind === 'screen') media.screen = true
 }
 
 // 'camera' and 'face' each get their own stream (same device, the browser asks once),
@@ -122,6 +124,8 @@ export function closeMedia(kind) {
     media.history = false
   } else if (kind === 'timer') {
     media.timer = false
+  } else if (kind === 'screen') {
+    media.screen = false
   }
 }
 
@@ -140,6 +144,7 @@ export function stopMedia() {
   media.notifications = false
   media.history = false
   media.timer = false
+  media.screen = false
   audioCtx?.close()
   audioCtx = null
 }
