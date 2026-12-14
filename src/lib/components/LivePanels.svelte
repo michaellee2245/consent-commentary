@@ -5,6 +5,7 @@
   import Waveform from './Waveform.svelte'
   import SearchHistory from './SearchHistory.svelte'
   import ViewingTimer from './ViewingTimer.svelte'
+  import FaceAnalysis from './FaceAnalysis.svelte'
 
   // Camera / microphone / location / search-history panels for accepted requests. Each appears at a
   // random spot, can be dragged, and closes with ✕ (which also switches that device off;
@@ -47,13 +48,19 @@
   const placeLines = (p) => [p.city, p.region, p.country].filter(Boolean)
 </script>
 
-<!-- Panel sizes relative to the microphone panel: camera 2×, search history 1.5×, location 1.25×;
+<!-- Panel sizes relative to the microphone panel: camera 2×, facial analysis 1.5×, search history 1.5×, location 1.25×;
      the viewing-duration timer is a 200px square with a 250px minimum (so 250px in practice). -->
 {#if media.camera}
   <FloatingPanel title="CAMERA" live size={2} onclose={() => closeMedia('camera')}>
     <div class="body video">
       <video use:srcObject={media.camera} autoplay muted playsinline></video>
     </div>
+  </FloatingPanel>
+{/if}
+
+{#if media.face}
+  <FloatingPanel title="FACIAL ANALYSIS" live size={1.5} onclose={() => closeMedia('face')}>
+    <FaceAnalysis stream={media.face} />
   </FloatingPanel>
 {/if}
 

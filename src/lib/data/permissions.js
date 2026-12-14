@@ -9,6 +9,8 @@
 //   notifications  → browser notification prompt; bell + accepted-count badge, top-right
 //   history        → (websites can never see real history) a blurred search-history panel
 //   timer          → (no browser permission) a 1:1 panel counting time on the page
+//   face           → browser camera prompt; a separate FACIAL ANALYSIS panel: live video with
+//                    face-tracking lines drawn over the face (MediaPipe, runs in the browser)
 //
 // Nothing is recorded, stored or sent. All of it stops when the experience ends
 // (DECLINE, WITHDRAW, ACCEPT ALL or the end of the text) and never shows on the receipt.
@@ -22,4 +24,9 @@ export const BROWSER_PERMISSIONS = {
   '28': 'timer', // Viewing duration
   '31': 'camera', // Camera access
   '32': 'microphone', // Microphone access
+  '71': 'face', // Body language
+  '72': 'face', // Facial expressions
+  '73': 'face', // Eye movements
+  '74': 'face', // Body movements
+  '75': 'face', // Emotional state
 }

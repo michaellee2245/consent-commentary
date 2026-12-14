@@ -62,7 +62,7 @@
     /* Figma sizes at 1440, scaled with the viewport */
     --pill-size: clamp(12px, 1.042vw, 15px); /* 15px — 40% under Figma's 25px, matches WITHDRAW */
     --list-size: clamp(12px, 1.333vw, 19.194px); /* 19.194px */
-    --rule: max(2px, 0.2056vw); /* 2.96px divider */
+    --rule: max(1px, 0.1vw); /* 2.96px divider */
     --head-top: max(12px, 2.778vw); /* pills at y 40 */
 
     display: grid;
