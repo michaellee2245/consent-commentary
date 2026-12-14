@@ -9,6 +9,7 @@
 
   // Otherwise: one line per request the participant accepted, in the order
   // first accepted. `count` = times it was accepted, across voices.
+  /** @type {{ requestId: string, label: string, count: number }[]} */
   const items = []
   if (session.acceptedAll) {
     for (const r of requests) items.push({ requestId: r.id, label: r.receiptLabel, count: ACCEPT_ALL_COUNT })

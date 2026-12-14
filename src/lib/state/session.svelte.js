@@ -6,16 +6,44 @@ import { pickRequest, pickTone, pickColors, versionKey, countVersions } from '..
 import { BROWSER_PERMISSIONS } from '../data/permissions.js'
 import { requestMedia, stopMedia } from './media.svelte.js'
 
+/** @typedef {(typeof requests)[number]} Request */
+
+/**
+ * @typedef {object} ConsentWindow  one open pop-up
+ * @property {number} uid
+ * @property {Request} request
+ * @property {string} tone
+ * @property {string} bg
+ * @property {string} fg
+ * @property {number} scale
+ * @property {number} x  0–1 across the free space
+ * @property {number} y  0–1 down the free space
+ * @property {number} z
+ * @property {number} openedAt
+ */
+
+/**
+ * @typedef {object} Decision  one ACCEPT / ACCEPT ALL / DECLINE, as it appears on the receipt
+ * @property {string} requestId
+ * @property {string} label
+ * @property {string} category
+ * @property {number} level
+ * @property {string} tone
+ * @property {'accept' | 'accept_all' | 'decline'} response
+ * @property {number} at
+ * @property {number} responseMs
+ */
+
 export const session = $state({
   stage: 'intro', // 'intro' | 'experience' | 'lost' | 'receipt'
   progress: 0,
-  windows: [], // currently open consent windows
-  decisions: [], // every response, in order — becomes the receipt
+  windows: /** @type {ConsentWindow[]} */ ([]), // currently open consent windows
+  decisions: /** @type {Decision[]} */ ([]), // every response, in order — becomes the receipt
   acceptedAll: false, // true once ACCEPT ALL is pressed — receipt lists everything
   pass: 0, // how many times the text has looped back to the start
   shownCount: 0, // request × voice versions shown so far (of TOTAL_VERSIONS)
-  startedAt: null,
-  endedAt: null,
+  startedAt: /** @type {number | null} */ (null),
+  endedAt: /** @type {number | null} */ (null),
 })
 
 const MAX_LEVEL = Math.max(...requests.map((r) => r.level))
